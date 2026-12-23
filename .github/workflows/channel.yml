@@ -138,4 +138,5 @@ jobs:
       - name: Link in summary
         env:
           URL: ${{ steps.deploy.outputs.page_url }}
-        run: echo "### ▶ Preview gallery: $URL" >> "$GITHUB_STEP_SUMMARY"
+        run: |
+          echo "### ▶ Preview gallery: $URL" >> "$GITHUB_STEP_SUMMARY"
