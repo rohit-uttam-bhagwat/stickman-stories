@@ -1,0 +1,34 @@
+{
+  "id": "L02",
+  "kind": "long",
+  "story": "stories/pip-and-the-kite",
+  "title": "Pip Saves the Kite! 🪁 Brave Puppy Beach Cartoon | Kids Animation",
+  "descriptionLead": [
+    "A gust of wind steals the new kite at Sunny Bay, and only one brave little puppy (with a little help from Super Dot) can get it back!",
+    "A wordless seaside adventure full of giggles, a big leap and a big hug."
+  ],
+  "tags": [
+    "kite cartoon",
+    "beach cartoon",
+    "brave puppy",
+    "flying kite",
+    "seaside adventure",
+    "kids short film",
+    "puppy hero",
+    "friendship story",
+    "cartoon for toddlers",
+    "summer cartoon"
+  ],
+  "playlists": [
+    "pips-adventures",
+    "beach",
+    "super-dot"
+  ],
+  "thumbnail": {
+    "at": 40.7,
+    "camera": {
+      "follow": "pip",
+      "zoom": 1.5
+    }
+  }
+}

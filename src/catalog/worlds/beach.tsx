@@ -111,6 +111,7 @@ export const beach: WorldModule = {
     'sky.over_sand': { x: 3150, y: 260, note: 'high in the air above the sand' },
     'sky.low_sand': { x: 3420, y: 640, note: 'low in the air above the sand (a puppy can leap to it)' },
     'sky.over_dunes': { x: 3950, y: 330, note: 'in the air above the dunes' },
+    'sky.low_dunes': { x: 4060, y: 650, note: 'low in the air past the dune bench (a puppy can leap to it)' },
     'sky.over_sea': { x: 4700, y: 300, note: 'high above the sea by the pier' },
     'sky.pier_low': { x: 5450, y: 640, note: 'low in the air by the pier (a puppy can leap to it)' },
   },
@@ -139,10 +140,10 @@ export const beach: WorldModule = {
     const sea = tod(L, '#2a9fd6', '#5b7fb0', '#12284a');
     return (
       <g>
-        <rect x={-3000} y={GROUND} width={PIER_X + 3000} height={600} fill={sand} />
+        <rect x={-3000} y={GROUND} width={PIER_X + 3000} height={1400} fill={sand} />
         <rect x={-3000} y={GROUND + 70} width={PIER_X + 3000} height={40} fill={wet} />
         {/* the sea under the pier */}
-        <rect x={PIER_X} y={GROUND} width={8000} height={600} fill={sea} />
+        <rect x={PIER_X} y={GROUND} width={8000} height={1400} fill={sea} />
         {Array.from({ length: 30 }).map((_, i) => (
           <path key={i} d={`M ${PIER_X + 40 + i * 120 + Math.sin(t * 2 + i) * 15} ${GROUND + 60 + (i % 3) * 40} q 15 -8 30 0 q 15 8 30 0`} stroke="#fff" strokeOpacity={0.5} strokeWidth={3} fill="none" />
         ))}

@@ -1,0 +1,32 @@
+{
+  "name": "Tiny Line Tales",
+  "nameStatus": "proposed — check the trademark, the @handle and the domain before launch",
+  "madeForKids": true,
+  "categoryId": "1",
+  "defaultLanguage": "en",
+  "privacyStatus": "private",
+  "baseTags": [
+    "Tiny Line Tales",
+    "Pip the puppy",
+    "kids cartoon",
+    "wordless cartoon",
+    "cartoon for kids"
+  ],
+  "hashtags": [
+    "#kidscartoon",
+    "#wordlesscartoon",
+    "#TinyLineTales"
+  ],
+  "footer": [
+    "🐶 Tiny Line Tales: wordless cartoon stories for kids everywhere. No talking, just giggles, big feelings and happy endings.",
+    "▶ More of Pip's adventures in the \"Pip's Adventures\" playlist on the channel."
+  ],
+  "playlists": {
+    "pips-adventures": "Pip's Adventures",
+    "super-dot": "Super Dot",
+    "funny-fails": "Funny Oops Moments",
+    "theme-park": "Theme Park Days",
+    "beach": "Sunny Bay Beach Days",
+    "shorts": "Pip Shorts"
+  }
+}

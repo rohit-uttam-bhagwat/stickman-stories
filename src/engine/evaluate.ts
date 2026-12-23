@@ -124,9 +124,12 @@ export class Evaluator {
     const c = this.n.story.cast[id];
     const m = this.mod(id);
     const r = parseRef(c.start)!;
+    // A start can also be another cast member's point (e.g. a balloon starting at "pip.collar").
+    const head = r.name.split('.')[0];
+    const at = head !== id && this.n.kinds[head] ? this.resolve(c.start, 0) : undefined;
     const a = this.world.anchors[r.name];
-    const x = (a?.x ?? 0) + r.offset;
-    const y = a?.y ?? this.groundY(id);
+    const x = at ? at.x : (a?.x ?? 0) + r.offset;
+    const y = at?.y ?? a?.y ?? this.groundY(id);
     const f: Frame = { id, kind: c.kind, x, y, rot: 0, facing: c.facing === 'left' ? -1 : 1, scale: m.scale ?? 1, visible: true, face: c.face as Face, extra: {} };
     return f;
   }
@@ -152,7 +155,11 @@ export class Evaluator {
     else if (seg && action === 'sit') this.sit(ctx);
 
     if (seg && !MOVES.has(action) && seg.beat.target && !att && action !== 'tie') {
-      const tg = this.resolve(seg.beat.target, t);
+      // Face a moving prop live, but look up another character as it was when this action began:
+      // two characters facing each other at the same instant would otherwise recurse forever.
+      const head = parseRef(seg.beat.target)!.name.split('.')[0];
+      const other = this.n.kinds[head] ? entity(this.n.kinds[head]).category === 'character' : false;
+      const tg = this.resolve(seg.beat.target, other ? seg.start - EPS : t);
       if (Math.abs(tg.x - f.x) > 4) f.facing = tg.x > f.x ? 1 : -1;
     }
     if (seg && action === 'tie' && seg.beat.target) {

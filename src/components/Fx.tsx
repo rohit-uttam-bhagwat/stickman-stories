@@ -32,15 +32,16 @@ export const EmoteBubble: React.FC<{ x: number; y: number; emote: Emote; age: nu
 };
 
 // ---------- Screen-space text cards ----------
-export const TitleCard: React.FC<{ e: FxEvent; t: number; title: string; font: string }> = ({ e, t, title, font }) => {
+export const TitleCard: React.FC<{ e: FxEvent; t: number; title: string; font: string; maxW?: number }> = ({ e, t, title, font, maxW = 1860 }) => {
   const age = t - e.t;
   if (age < 0 || age > e.dur) return null;
   const o = interpolate(age, [0, 0.4, e.dur - 0.5, e.dur], [0, 1, 1, 0], clamp);
   const y = interpolate(age, [0, 0.5], [-40, 0], { ...clamp, easing: Easing.out(Easing.back(2)) });
   const text = e.text ?? title;
   const w = Math.max(420, text.length * 30 + 80);
+  const s = Math.min(1, maxW / w);
   return (
-    <g opacity={o} transform={`translate(960 ${130 + y})`}>
+    <g opacity={o} transform={`translate(960 ${130 + y}) scale(${s})`}>
       <rect x={-w / 2} y={-58} width={w} height={104} rx={28} fill="#ffffff" opacity={0.92} stroke="#5b3cc4" strokeWidth={5} />
       <text x={0} y={14} textAnchor="middle" fontFamily={font} fontWeight={700} fontSize={54} fill="#5b3cc4">{text}</text>
     </g>

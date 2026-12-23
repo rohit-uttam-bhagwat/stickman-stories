@@ -26,6 +26,8 @@ what is listed in the VOCABULARY section, so every story must be built only from
 - Props must start somewhere sensible (a stall's rack or counter anchor). Props that need a world feature
   (the coaster `cart` needs a `track`) only work in worlds that have it.
 
+- `"format": "vertical"` makes a 1080×1920 Short. Use a closer camera (zoom 1.5–2) and start mid-action.
+
 ## Timing rules
 
 - `at` is seconds from the start of its scene and must be <= the scene `duration`.

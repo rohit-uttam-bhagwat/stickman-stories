@@ -1,0 +1,30 @@
+{
+  "id": "S03",
+  "kind": "short",
+  "story": "stories/short-ice-cream-hat",
+  "title": "Ice Cream Hat 🍦",
+  "descriptionLead": [
+    "Splat! The silliest hat in the whole park.",
+    "Watch the full ice cream story on the channel."
+  ],
+  "tags": [
+    "ice cream cartoon",
+    "ice cream fail",
+    "funny cartoon short",
+    "slapstick for kids"
+  ],
+  "hashtags": [
+    "#shorts",
+    "#kidscartoon",
+    "#icecream",
+    "#funny"
+  ],
+  "relatedVideo": "L03",
+  "playlists": [
+    "shorts",
+    "funny-fails"
+  ],
+  "thumbnail": {
+    "at": 0.3
+  }
+}

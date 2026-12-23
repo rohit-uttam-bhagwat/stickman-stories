@@ -1,0 +1,30 @@
+{
+  "id": "S02",
+  "kind": "short",
+  "story": "stories/short-kite-wins",
+  "title": "The Kite Wins 🪁",
+  "descriptionLead": [
+    "Pip vs. the wind: the wind is winning!",
+    "Watch the full kite rescue on the channel."
+  ],
+  "tags": [
+    "kite cartoon",
+    "windy day",
+    "funny puppy short",
+    "beach cartoon short"
+  ],
+  "hashtags": [
+    "#shorts",
+    "#kidscartoon",
+    "#kite",
+    "#beach"
+  ],
+  "relatedVideo": "L02",
+  "playlists": [
+    "shorts",
+    "beach"
+  ],
+  "thumbnail": {
+    "at": 0.3
+  }
+}

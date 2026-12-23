@@ -1,0 +1,33 @@
+{
+  "id": "L01",
+  "kind": "long",
+  "story": "stories/pip-runaway-balloon",
+  "title": "Pip's Balloon Flies Away! 🎈 Funny Puppy Cartoon for Kids | No Words",
+  "descriptionLead": [
+    "Pip the puppy gets a big red balloon… and the wind has other plans!",
+    "A wordless theme-park adventure with a roller-coaster chase, a brave leap and a kind surprise at the end."
+  ],
+  "tags": [
+    "balloon cartoon",
+    "flying puppy",
+    "roller coaster cartoon",
+    "theme park cartoon",
+    "puppy adventure",
+    "funny dog cartoon",
+    "kids animation",
+    "wordless short film",
+    "kindness story",
+    "toddler cartoon"
+  ],
+  "playlists": [
+    "pips-adventures",
+    "theme-park"
+  ],
+  "thumbnail": {
+    "at": 12.2,
+    "camera": {
+      "follow": "pip",
+      "zoom": 1.6
+    }
+  }
+}

@@ -50,6 +50,35 @@ camera and timed **beats**:
 - Set `"world"` at the top of a story (default `park`). People can wear outfits:
   `"outfit": { "hat": "sunhat", "cape": "#e63946", "mask": "#1d3557", "emblem": "star" }`.
 
+## YouTube channel packages
+
+`channel/` is the manifest for the channel: `channel.json` holds the channel-wide settings (made-for-kids flag,
+category, base tags, description footer, playlists), and `channel/videos/<id>.json` holds one entry per video:
+`L01`… for long videos and `S01`… for Shorts. Each entry has its story, title, description lead, tags, playlists,
+thumbnail moment and, for a Short, the long video it funnels to.
+
+```bash
+npx tsx scripts/channel-build.ts --check          # lint every entry (YouTube limits, made-for-kids rules, Shorts rules)
+npx tsx scripts/channel-build.ts --only L03,S03   # build two packages
+npx tsx scripts/channel-build.ts                  # build everything
+```
+
+Each package lands in `out/channel/<id>/`: `video.mp4`, `thumbnail.png` (1280×720; Shorts get `cover.png`),
+`metadata.json` (YouTube Data API `snippet` + `status` fields), `description.txt` and `report.json`.
+Nothing is uploaded. On GitHub, **Actions → Build channel packages** builds the same packages, one parallel job per
+video, as `pkg-<id>` artifacts.
+
+**Preview gallery.** The same workflow then publishes a page to GitHub Pages where every video plays in the browser,
+with its thumbnail, title, description, tags and lint warnings. Its link appears in the run summary.
+- One-time setup: **Settings → Pages → Source: GitHub Actions**.
+- Each run replaces the gallery, so a run with `only` shows just those videos.
+- The page asks search engines not to index it, but anyone with the link can watch it.
+- Locally: `npx tsx scripts/channel-gallery.ts`, then open `out/gallery/index.html`.
+
+- The checks fail on shopping or affiliate links and on "subscribe / comment" calls, because the channel is set as
+  made for kids, which turns comments, the bell and shopping off.
+- Shorts are separate vertical stories (`"format": "vertical"`, 1080×1920) re-staged for a phone screen, not crops.
+
 ## The catalog (characters, props, worlds)
 
 Everything a story can use is a plug-in module registered in `src/catalog/index.ts`. Validation, the vocabulary,

@@ -1,0 +1,80 @@
+{
+  "title": "The Kite Wins",
+  "logline": "Short. The wind yanks Pip and his kite across the sand, straight into Dot. Loop.",
+  "world": "beach",
+  "format": "vertical",
+  "fps": 30,
+  "cast": {
+    "pip": {
+      "kind": "puppy",
+      "start": "sand.center",
+      "facing": "right",
+      "face": "surprised"
+    },
+    "dot": {
+      "kind": "kid",
+      "start": "sand.center-200",
+      "facing": "right",
+      "face": "happy"
+    },
+    "kite": {
+      "kind": "kite",
+      "start": "pip.mouth",
+      "color": "#ff595e"
+    }
+  },
+  "scenes": [
+    {
+      "id": "yank",
+      "note": "Hop, hop, lift-off, and Pip lands in Dot's arms. Both tumble.",
+      "location": "sand",
+      "timeOfDay": "day",
+      "duration": 6.5,
+      "music": {
+        "mood": "chase",
+        "intensity": 2
+      },
+      "camera": {
+        "follow": "pip",
+        "zoom": 1.6
+      },
+      "beats": [
+        { "at": 0, "who": "kite", "do": "attach", "target": "pip.mouth" },
+        { "at": 0, "fx": "wind", "dur": 5 },
+        { "at": 0, "who": "pip", "do": "leap", "to": "sand.center+240", "dur": 0.8, "face": "surprised", "emote": "!" },
+        { "at": 0.9, "who": "pip", "do": "leap", "to": "sand.center+460", "dur": 0.8, "face": "scared" },
+        { "at": 1, "who": "dot", "do": "run", "to": "sand.center+340", "face": "surprised" },
+        { "at": 1.8, "who": "pip", "do": "float", "dur": 2.6, "face": "scared" },
+        { "at": 2.6, "who": "dot", "do": "catch", "face": "determined" },
+        { "at": 4, "who": "pip", "do": "held", "target": "dot.arms", "face": "surprised", "sfx": "boing" },
+        { "at": 4.4, "who": "dot", "do": "surprised", "emote": "!" },
+        { "at": 5, "who": "dot", "do": "crouch", "face": "laugh" },
+        { "at": 5.2, "sfx": "thud" }
+      ]
+    },
+    {
+      "id": "again",
+      "note": "Giggles, then the wind picks up again. Pip hops back to where he started. Loop.",
+      "location": "sand",
+      "timeOfDay": "day",
+      "duration": 5.5,
+      "music": {
+        "mood": "playful",
+        "intensity": 2
+      },
+      "camera": {
+        "follow": "pip",
+        "zoom": 1.6
+      },
+      "beats": [
+        { "at": 0, "who": "pip", "do": "laugh" },
+        { "at": 0.8, "who": "dot", "do": "laugh" },
+        { "at": 1.6, "fx": "wind", "dur": 4 },
+        { "at": 2, "who": "dot", "do": "idle", "face": "surprised", "emote": "?" },
+        { "at": 2.6, "who": "pip", "do": "jump", "to": "sand.center", "face": "determined" },
+        { "at": 3.6, "who": "pip", "do": "idle", "face": "happy" },
+        { "at": 4.4, "who": "pip", "do": "look_up", "face": "surprised", "emote": "!" }
+      ]
+    }
+  ]
+}

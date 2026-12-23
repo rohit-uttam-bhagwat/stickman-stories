@@ -1,13 +1,9 @@
 // Full pipeline for one story: validate -> music -> preview stills -> MP4.
 // Usage: tsx scripts/render.ts --story stories/<name>/story.json [--out out/<name>.mp4] [--stills-only] [--no-stills]
-//        [--frames 10,200,450] [--scale 0.5]
-import { mkdirSync } from 'node:fs';
+//        [--frames 10,200,450] [--scale 0.5] [--stills-dir dir]
 import { basename, dirname, join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { bundle } from '@remotion/bundler';
-import { renderMedia, renderStill, selectComposition } from '@remotion/renderer';
 import { loadStory } from './validate';
-import { generateMusic } from '../music/generate';
+import { makeBundle, prepareMusic, renderFrames, renderVideo, storyDuration } from './lib/pipeline';
 
 const args = process.argv.slice(2);
 const opt = (name: string) => {
@@ -27,20 +23,15 @@ if (!story) {
   console.error(`Story is invalid:\n - ${errors.join('\n - ')}`);
   process.exit(1);
 }
-const total = story.scenes.reduce((s, sc) => s + sc.duration, 0);
-console.log(`▶ "${story.title}" — ${story.scenes.length} scenes, ${total.toFixed(1)}s @ ${story.fps}fps`);
+console.log(`▶ "${story.title}" — ${story.scenes.length} scenes, ${storyDuration(story).toFixed(1)}s @ ${story.fps}fps (${story.format})`);
 
-const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 console.log('♪ generating music');
-generateMusic(story, join(root, 'public', 'music.wav'));
+const music = prepareMusic(story, slug);
 
 console.log('📦 bundling');
-const serveUrl = await bundle({ entryPoint: join(root, 'src', 'index.ts'), publicDir: join(root, 'public') });
-const inputProps = { story, audio: true };
-const composition = await selectComposition({ serveUrl, id: 'Story', inputProps });
+const serveUrl = await makeBundle();
 
 if (!flag('no-stills')) {
-  mkdirSync(stillsDir, { recursive: true });
   let frames: number[];
   const custom = opt('frames');
   if (custom) frames = custom.split(',').map((s) => parseInt(s, 10));
@@ -53,28 +44,11 @@ if (!flag('no-stills')) {
       return f;
     });
   }
-  for (const frame of frames) {
-    const file = join(stillsDir, `f${String(frame).padStart(5, '0')}.png`);
-    await renderStill({ composition, serveUrl, frame, output: file, inputProps, scale });
-    console.log(`🖼  ${file}`);
-  }
+  const list = frames.map((frame) => ({ frame, out: join(stillsDir, `f${String(frame).padStart(5, '0')}.png`) }));
+  await renderFrames(serveUrl, story, list, scale);
+  for (const f of list) console.log(`🖼  ${f.out}`);
 }
 if (flag('stills-only')) process.exit(0);
 
-mkdirSync(dirname(out), { recursive: true });
-let last = -1;
-await renderMedia({
-  composition,
-  serveUrl,
-  codec: 'h264',
-  outputLocation: out,
-  inputProps,
-  onProgress: ({ progress }) => {
-    const pct = Math.floor(progress * 10) * 10;
-    if (pct !== last) {
-      last = pct;
-      console.log(`🎬 ${pct}%`);
-    }
-  },
-});
+await renderVideo(serveUrl, story, music, out);
 console.log(`✅ ${out}`);

@@ -1,0 +1,34 @@
+{
+  "id": "L05",
+  "kind": "long",
+  "story": "stories/super-dot-runaway-balloon",
+  "title": "Super Dot Can't Fly?! 🦸 Kids Superhero Cartoon with a Puppy",
+  "descriptionLead": [
+    "Little Super Dot puts on her cape to practise flying, but her best friend Pip has the real superpower!",
+    "A funny, wordless superhero cartoon for kids about friendship and trying again."
+  ],
+  "tags": [
+    "superhero cartoon for kids",
+    "kid superhero",
+    "cape cartoon",
+    "pretend play",
+    "puppy superhero",
+    "balloon cartoon",
+    "imagination story",
+    "kids animation",
+    "little hero",
+    "funny superhero"
+  ],
+  "playlists": [
+    "super-dot",
+    "pips-adventures",
+    "theme-park"
+  ],
+  "thumbnail": {
+    "at": 45.1,
+    "camera": {
+      "follow": "pip",
+      "zoom": 1.5
+    }
+  }
+}

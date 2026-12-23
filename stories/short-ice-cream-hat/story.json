@@ -1,0 +1,67 @@
+{
+  "title": "Ice Cream Hat",
+  "logline": "Short. A cone spins through the air and lands upside down on Bo's head. Bo gets even. Loop.",
+  "world": "park",
+  "format": "vertical",
+  "fps": 30,
+  "cast": {
+    "bo": {
+      "kind": "stickman",
+      "start": "snack_stall.front",
+      "facing": "right",
+      "face": "happy",
+      "outfit": {
+        "hat": "cap",
+        "hatColor": "#3a86ff"
+      }
+    },
+    "pip": {
+      "kind": "puppy",
+      "start": "snack_stall.front+130",
+      "facing": "left",
+      "face": "happy"
+    },
+    "cone1": {
+      "kind": "icecream",
+      "start": "pip.mouth"
+    },
+    "cone2": {
+      "kind": "icecream",
+      "start": "snack_stall.counter"
+    }
+  },
+  "scenes": [
+    {
+      "id": "splat",
+      "note": "Splat on Bo. Pip giggles and licks the drip. Bo buys another cone and flips it onto Pip. Both freeze.",
+      "location": "snack_stall",
+      "timeOfDay": "day",
+      "duration": 9.4,
+      "music": {
+        "mood": "playful",
+        "intensity": 3
+      },
+      "camera": {
+        "follow": "bo",
+        "zoom": 1.9
+      },
+      "beats": [
+        { "at": 0, "who": "cone1", "do": "splat", "target": "bo.head" },
+        { "at": 0, "who": "bo", "do": "surprised" },
+        { "at": 0.6, "who": "bo", "do": "idle", "face": "surprised", "emote": "!" },
+        { "at": 1, "sfx": "wah_wah" },
+        { "at": 1.8, "who": "pip", "do": "laugh" },
+        { "at": 2.6, "who": "pip", "do": "jump", "face": "love", "emote": "heart" },
+        { "at": 3.4, "who": "bo", "do": "laugh", "face": "laugh" },
+        { "at": 4.2, "who": "bo", "do": "buy", "item": "cone2", "target": "snack_stall.counter" },
+        { "at": 5.2, "who": "bo", "do": "idle", "face": "happy", "emote": "idea" },
+        { "at": 5.8, "who": "cone2", "do": "splat", "target": "pip.head" },
+        { "at": 6.4, "who": "pip", "do": "idle", "face": "surprised", "emote": "!" },
+        { "at": 7, "who": "bo", "do": "laugh" },
+        { "at": 7.6, "who": "pip", "do": "laugh" },
+        { "at": 8.6, "who": "bo", "do": "idle", "face": "surprised" },
+        { "at": 8.6, "who": "pip", "do": "idle", "face": "surprised" }
+      ]
+    }
+  ]
+}

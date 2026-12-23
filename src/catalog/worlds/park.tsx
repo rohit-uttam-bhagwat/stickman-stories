@@ -136,6 +136,8 @@ export const park: WorldModule = {
     'plaza.bench': { x: 7620, note: 'plaza bench (sit here)' },
     'sky.over_lawn': { x: 3380, y: 430, note: 'in the air above the lawn' },
     'sky.over_path': { x: 3980, y: 300, note: 'high above the path' },
+    'sky.low_lawn': { x: 3300, y: 640, note: 'low in the air above the lawn (a puppy can leap to it)' },
+    'sky.low_path': { x: 4150, y: 620, note: 'low in the air just past the path bench (a puppy can leap to it)' },
     'coaster.peak_air': { x: 5150, y: 200, note: 'just above the coaster peak' },
     'coaster.hill2_air': { x: 5800, y: 390, note: 'just above the second coaster hill' },
   },
@@ -173,7 +175,7 @@ export const park: WorldModule = {
     for (let x = track.pts[0][0]; x <= track.pts[track.pts.length - 1][0]; x += 6) trackPts.push(`${x},${track.y(x).toFixed(1)}`);
     return (
       <g>
-        <rect x={-3000} y={GROUND} width={14000} height={600} fill={grass} />
+        <rect x={-3000} y={GROUND} width={14000} height={1400} fill={grass} />
         <rect x={-3000} y={GROUND + 8} width={14000} height={64} fill={path} />
         {Array.from({ length: 60 }).map((_, i) => (
           <path key={i} d={`M ${i * 173 - 400} ${GROUND + 110} l 6 -16 l 6 16`} stroke={tod(L, '#5cb83c', '#6f9a3a', '#1b4030')} strokeWidth={3} fill="none" />

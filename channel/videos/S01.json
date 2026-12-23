@@ -1,0 +1,30 @@
+{
+  "id": "S01",
+  "kind": "short",
+  "story": "stories/short-puppy-floats-away",
+  "title": "Puppy Floats Away 🎈",
+  "descriptionLead": [
+    "Up, up and away! Can Bo catch Pip before he floats off for good?",
+    "Watch the full balloon adventure on the channel."
+  ],
+  "tags": [
+    "balloon puppy",
+    "flying puppy",
+    "funny puppy short",
+    "kids cartoon short"
+  ],
+  "hashtags": [
+    "#shorts",
+    "#kidscartoon",
+    "#balloon",
+    "#puppy"
+  ],
+  "relatedVideo": "L01",
+  "playlists": [
+    "shorts",
+    "pips-adventures"
+  ],
+  "thumbnail": {
+    "at": 0.3
+  }
+}

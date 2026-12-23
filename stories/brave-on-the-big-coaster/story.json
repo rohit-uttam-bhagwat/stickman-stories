@@ -1,0 +1,250 @@
+{
+  "title": "Brave on the Big Coaster",
+  "logline": "Dot is too scared for the big roller coaster until Pip hops in first. Then it's Bo's turn to be brave.",
+  "world": "park",
+  "fps": 30,
+  "cast": {
+    "bo": {
+      "kind": "stickman",
+      "start": "lawn.center-120",
+      "facing": "right",
+      "face": "happy",
+      "outfit": {
+        "hat": "cap",
+        "hatColor": "#3a86ff"
+      }
+    },
+    "dot": {
+      "kind": "kid",
+      "start": "lawn.center-30",
+      "facing": "right",
+      "face": "happy"
+    },
+    "pip": {
+      "kind": "puppy",
+      "start": "lawn.center-250",
+      "facing": "right",
+      "face": "happy"
+    },
+    "cart": {
+      "kind": "cart",
+      "start": "coaster.cart"
+    }
+  },
+  "scenes": [
+    {
+      "id": "arrival",
+      "note": "Bo, Dot and Pip skip across the lawn. Then Dot sees how high the coaster is.",
+      "location": "lawn",
+      "timeOfDay": "day",
+      "duration": 7,
+      "music": {
+        "mood": "playful",
+        "intensity": 2
+      },
+      "camera": {
+        "follow": "dot",
+        "zoom": 1
+      },
+      "beats": [
+        { "at": 0, "fx": "title", "dur": 3.4 },
+        { "at": 0, "who": "bo", "do": "hop_walk", "to": "path.after_bench-60", "dur": 4.8 },
+        { "at": 0.1, "who": "dot", "do": "hop_walk", "to": "path.after_bench+30", "dur": 4.7 },
+        { "at": 0.2, "who": "pip", "do": "hop_walk", "to": "path.after_bench-180", "dur": 4.6 },
+        { "at": 5, "who": "bo", "do": "point", "target": "coaster.peak_air", "face": "laugh", "emote": "!" },
+        { "at": 5.4, "who": "dot", "do": "look_up", "face": "scared", "emote": "!" },
+        { "at": 6.2, "who": "pip", "do": "hop", "emote": "note" }
+      ]
+    },
+    {
+      "id": "station",
+      "note": "Bo boards proudly, looks up and climbs right back out. Dot shakes her head and hides behind him.",
+      "location": "coaster",
+      "timeOfDay": "day",
+      "duration": 10,
+      "music": {
+        "mood": "playful",
+        "intensity": 2
+      },
+      "camera": {
+        "follow": "bo",
+        "zoom": 1.1
+      },
+      "beats": [
+        { "at": 0, "who": "bo", "do": "walk", "to": "coaster.station-40", "dur": 2.2 },
+        { "at": 0.2, "who": "dot", "do": "walk", "to": "coaster.station-170", "dur": 2.4 },
+        { "at": 0.3, "who": "pip", "do": "hop_walk", "to": "coaster.station-280", "dur": 2.4 },
+        { "at": 2.8, "who": "bo", "do": "ride", "target": "cart.seat1", "face": "happy" },
+        { "at": 3.6, "who": "bo", "do": "wave", "target": "dot" },
+        { "at": 4.6, "who": "bo", "do": "look_up", "face": "scared", "emote": "!" },
+        { "at": 5.6, "who": "bo", "do": "hop_out", "to": "coaster.station-60", "face": "scared" },
+        { "at": 6, "sfx": "wah_wah" },
+        { "at": 6.6, "who": "pip", "do": "laugh" },
+        { "at": 7.2, "who": "dot", "do": "shake_head", "face": "scared" },
+        { "at": 8.4, "who": "dot", "do": "walk", "to": "coaster.station-230", "dur": 1 },
+        { "at": 9.4, "who": "dot", "do": "crouch", "face": "scared" }
+      ]
+    },
+    {
+      "id": "pip_first",
+      "note": "Pip hops straight into the cart and barks happily. Dot takes a big breath and climbs in too.",
+      "location": "coaster",
+      "timeOfDay": "day",
+      "duration": 10,
+      "music": {
+        "mood": "determined",
+        "intensity": 2
+      },
+      "camera": {
+        "follow": "dot",
+        "zoom": 1.25
+      },
+      "beats": [
+        { "at": 0, "who": "pip", "do": "look_up", "target": "dot", "emote": "?" },
+        { "at": 0.8, "who": "pip", "do": "hop" },
+        { "at": 1.4, "who": "pip", "do": "ride", "target": "cart.seat2", "face": "happy" },
+        { "at": 2, "who": "pip", "do": "bark", "emote": "heart" },
+        { "at": 2.8, "who": "dot", "do": "idle", "face": "sad" },
+        { "at": 3.8, "who": "dot", "do": "idle", "face": "determined" },
+        { "at": 4.4, "who": "dot", "do": "strike_pose", "emote": "idea" },
+        { "at": 5.4, "who": "dot", "do": "walk", "to": "coaster.station", "dur": 1.2 },
+        { "at": 6.8, "who": "dot", "do": "ride", "target": "cart.seat1", "face": "determined" },
+        { "at": 7.6, "who": "bo", "do": "wave", "target": "dot", "face": "scared" },
+        { "at": 8.6, "who": "dot", "do": "idle", "face": "scared" }
+      ]
+    },
+    {
+      "id": "ride",
+      "note": "Up, up, up, then the big drop. Dot's scared face turns into a huge laugh.",
+      "location": "coaster",
+      "timeOfDay": "day",
+      "duration": 10,
+      "music": {
+        "mood": "thrill",
+        "intensity": 3
+      },
+      "camera": {
+        "follow": "cart",
+        "zoom": 0.82
+      },
+      "beats": [
+        { "at": 0.3, "who": "cart", "do": "ride", "dur": 9 },
+        { "at": 1, "who": "dot", "face": "scared" },
+        { "at": 3.4, "who": "dot", "face": "scared", "emote": "!" },
+        { "at": 3.9, "fx": "shake", "dur": 1.4 },
+        { "at": 4, "who": "dot", "do": "wheee", "face": "surprised" },
+        { "at": 4.4, "who": "pip", "face": "laugh", "emote": "heart" },
+        { "at": 5.4, "who": "dot", "face": "laugh" },
+        { "at": 6.8, "who": "dot", "do": "cheer", "face": "laugh" },
+        { "at": 7.2, "fx": "sparkle", "target": "dot" }
+      ]
+    },
+    {
+      "id": "proud",
+      "note": "Dot hops out cheering. Bo runs over, still shaky, and Dot gives him a big hug.",
+      "location": "coaster",
+      "timeOfDay": "day",
+      "duration": 9,
+      "music": {
+        "mood": "triumphant",
+        "intensity": 2
+      },
+      "camera": {
+        "follow": "dot",
+        "zoom": 1.15
+      },
+      "beats": [
+        { "at": 0, "who": "dot", "do": "hop_out", "to": "coaster.exit_ground", "face": "laugh" },
+        { "at": 0.2, "who": "pip", "do": "jump", "to": "coaster.exit_ground+90" },
+        { "at": 0.4, "who": "bo", "do": "run", "to": "coaster.exit_ground-150", "face": "scared" },
+        { "at": 1, "who": "dot", "do": "cheer", "emote": "sparkle" },
+        { "at": 1.2, "who": "pip", "do": "hop" },
+        { "at": 1.6, "fx": "confetti", "dur": 2.5 },
+        { "at": 4.8, "who": "bo", "do": "idle", "face": "sad", "emote": "tear" },
+        { "at": 5.6, "who": "dot", "do": "hug", "target": "bo", "face": "love" },
+        { "at": 5.8, "fx": "hearts", "target": "bo" },
+        { "at": 6.6, "who": "bo", "do": "laugh", "face": "laugh" },
+        { "at": 7, "who": "pip", "do": "hop", "emote": "heart" }
+      ]
+    },
+    {
+      "id": "bos_turn",
+      "note": "Dot has an idea: Bo's turn! The empty cart rolls back to the station. Bo shakes his head, but off they all run after it.",
+      "location": "coaster",
+      "timeOfDay": "day",
+      "duration": 10,
+      "music": {
+        "mood": "playful",
+        "intensity": 2
+      },
+      "camera": {
+        "follow": "bo",
+        "zoom": 1.6
+      },
+      "beats": [
+        { "at": 0.2, "who": "dot", "do": "point", "target": "coaster.peak_air", "face": "laugh", "emote": "idea" },
+        { "at": 0.4, "who": "cart", "do": "reset", "dur": 6 },
+        { "at": 1, "who": "pip", "do": "bark", "emote": "!" },
+        { "at": 1.6, "who": "bo", "do": "shake_head", "face": "scared", "emote": "!" },
+        { "at": 2.8, "who": "dot", "do": "run", "to": "coaster.station-200" },
+        { "at": 2.9, "who": "pip", "do": "run", "to": "coaster.station-110" },
+        { "at": 3.4, "who": "bo", "do": "run", "to": "coaster.station-20", "face": "scared" },
+        { "at": 7.8, "who": "bo", "do": "ride", "target": "cart.seat1", "face": "scared" },
+        { "at": 8, "who": "pip", "do": "ride", "target": "cart.seat2", "face": "happy" },
+        { "at": 8.6, "who": "dot", "do": "cheer", "emote": "heart" }
+      ]
+    },
+    {
+      "id": "bo_ride",
+      "note": "Bo's ride: tears at the top, a scream on the drop, and by the second hill he's loving it.",
+      "location": "coaster",
+      "timeOfDay": "day",
+      "duration": 10,
+      "music": {
+        "mood": "thrill",
+        "intensity": 3
+      },
+      "camera": {
+        "follow": "cart",
+        "zoom": 0.85
+      },
+      "beats": [
+        { "at": 0.3, "who": "cart", "do": "ride", "dur": 9 },
+        { "at": 1, "who": "bo", "face": "scared", "emote": "tear" },
+        { "at": 3.4, "who": "bo", "face": "scared", "emote": "!" },
+        { "at": 3.9, "fx": "shake", "dur": 1.4 },
+        { "at": 4, "who": "bo", "do": "wheee", "face": "surprised" },
+        { "at": 4.3, "who": "pip", "face": "laugh" },
+        { "at": 5.6, "who": "bo", "face": "laugh", "emote": "heart" },
+        { "at": 6.8, "who": "bo", "do": "cheer", "face": "laugh" }
+      ]
+    },
+    {
+      "id": "the_end",
+      "note": "Sunset. Bo hops out a hero. Dot runs over and Bo scoops her into a hug.",
+      "location": "coaster",
+      "timeOfDay": "dusk",
+      "duration": 10,
+      "music": {
+        "mood": "warm",
+        "intensity": 2
+      },
+      "camera": {
+        "follow": "bo",
+        "zoom": 1.15
+      },
+      "beats": [
+        { "at": 0, "who": "bo", "do": "hop_out", "to": "coaster.exit_ground", "face": "laugh" },
+        { "at": 0.2, "who": "pip", "do": "jump", "to": "coaster.exit_ground+90" },
+        { "at": 0.3, "who": "dot", "do": "run", "to": "coaster.exit_ground-130" },
+        { "at": 0.9, "who": "bo", "do": "cheer", "emote": "sparkle" },
+        { "at": 1.2, "fx": "confetti", "dur": 2.5 },
+        { "at": 5, "who": "bo", "do": "hug", "target": "dot", "face": "love" },
+        { "at": 5.1, "who": "dot", "do": "cheer", "face": "love", "emote": "heart" },
+        { "at": 5.2, "fx": "hearts", "target": "dot" },
+        { "at": 5.6, "who": "pip", "do": "hop", "emote": "heart" },
+        { "at": 7.4, "fx": "the_end", "dur": 2.6 }
+      ]
+    }
+  ]
+}

@@ -81,6 +81,8 @@ export const StorySchema = z
     title: z.string().min(1).max(60),
     logline: z.string().optional(),
     world: z.string().default('park'),
+    // landscape = 1920×1080 (long videos), vertical = 1080×1920 (Shorts)
+    format: z.enum(['landscape', 'vertical']).default('landscape'),
     fps: z.number().int().min(12).max(60).default(30),
     cast: z.record(z.string().regex(/^[a-z][a-z0-9_]*$/), CastMember),
     scenes: z.array(Scene).min(1),

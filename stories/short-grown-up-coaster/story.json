@@ -1,0 +1,84 @@
+{
+  "title": "Grown-Up Screams on Coaster",
+  "logline": "Short. Bo is already climbing the big hill, terrified, while Pip loves every second. Then Pip wants to go again.",
+  "world": "park",
+  "format": "vertical",
+  "fps": 30,
+  "cast": {
+    "cart": {
+      "kind": "cart",
+      "start": "coaster.cart"
+    },
+    "bo": {
+      "kind": "stickman",
+      "start": "cart.seat1",
+      "facing": "right",
+      "face": "scared",
+      "outfit": {
+        "hat": "cap",
+        "hatColor": "#3a86ff"
+      }
+    },
+    "pip": {
+      "kind": "puppy",
+      "start": "cart.seat2",
+      "facing": "right",
+      "face": "happy"
+    }
+  },
+  "scenes": [
+    {
+      "id": "ride",
+      "note": "Up the hill (Bo in tears), the drop (Bo screams, Pip laughs), the second hill.",
+      "location": "coaster",
+      "timeOfDay": "day",
+      "duration": 8.8,
+      "music": {
+        "mood": "thrill",
+        "intensity": 3
+      },
+      "camera": {
+        "follow": "bo",
+        "zoom": 1.9
+      },
+      "beats": [
+        { "at": 0, "who": "bo", "do": "ride", "target": "cart.seat1", "face": "scared" },
+        { "at": 0, "who": "pip", "do": "ride", "target": "cart.seat2", "face": "happy" },
+        { "at": 0.1, "who": "cart", "do": "ride", "dur": 8 },
+        { "at": 0.8, "who": "bo", "face": "scared", "emote": "!" },
+        { "at": 2.4, "who": "bo", "face": "scared", "emote": "tear" },
+        { "at": 2.9, "camera": { "follow": "cart", "zoom": 1.25 }
+        },
+        { "at": 3.1, "fx": "shake", "dur": 1.4 },
+        { "at": 3.2, "who": "bo", "do": "wheee", "face": "surprised" },
+        { "at": 3.3, "who": "pip", "face": "laugh", "emote": "heart" },
+        { "at": 5.6, "who": "bo", "face": "scared", "emote": "!" }
+      ]
+    },
+    {
+      "id": "again",
+      "note": "Bo wobbles off, pale. Pip barks: again! Bo shakes his head... Pip is already running back. Loop.",
+      "location": "coaster",
+      "timeOfDay": "day",
+      "duration": 6,
+      "music": {
+        "mood": "playful",
+        "intensity": 2
+      },
+      "camera": {
+        "follow": "bo",
+        "zoom": 1.7
+      },
+      "beats": [
+        { "at": 0, "who": "bo", "do": "hop_out", "to": "coaster.exit_ground", "face": "sad" },
+        { "at": 0.2, "who": "pip", "do": "jump", "to": "coaster.exit_ground+90" },
+        { "at": 1.2, "who": "bo", "do": "idle", "face": "sad", "emote": "?" },
+        { "at": 1.4, "who": "pip", "do": "hop", "face": "laugh", "emote": "note" },
+        { "at": 2.6, "who": "pip", "do": "bark", "emote": "idea" },
+        { "at": 3.4, "who": "bo", "do": "shake_head", "face": "scared", "emote": "!" },
+        { "at": 4.6, "who": "pip", "do": "run", "to": "coaster.station" },
+        { "at": 5, "who": "bo", "do": "surprised", "face": "surprised" }
+      ]
+    }
+  ]
+}

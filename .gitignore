@@ -1,5 +1,7 @@
 node_modules/
 out/
 public/music.wav
+public/music/
 .env
 *.log
+PLAN/

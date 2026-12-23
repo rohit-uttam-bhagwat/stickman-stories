@@ -1,0 +1,33 @@
+{
+  "id": "L04",
+  "kind": "long",
+  "story": "stories/brave-on-the-big-coaster",
+  "title": "Too Scared for the Roller Coaster? 🎢 Brave Kids Cartoon | No Words",
+  "descriptionLead": [
+    "Dot is scared of the big roller coaster, but Pip has a brave idea!",
+    "A wordless cartoon about trying new things, with two thrilling rides and a big hug at the end."
+  ],
+  "tags": [
+    "roller coaster cartoon",
+    "brave kids story",
+    "overcoming fear",
+    "theme park ride",
+    "kids emotions",
+    "courage cartoon",
+    "puppy friend",
+    "first roller coaster",
+    "kids animation",
+    "preschool story"
+  ],
+  "playlists": [
+    "pips-adventures",
+    "theme-park"
+  ],
+  "thumbnail": {
+    "at": 30.7,
+    "camera": {
+      "follow": "cart",
+      "zoom": 1.4
+    }
+  }
+}
