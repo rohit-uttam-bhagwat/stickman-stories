@@ -17,10 +17,21 @@ what is listed in the VOCABULARY section, so every story must be built only from
 - Use faces and emotes generously. That is how the audience reads feelings.
 - Funny + kind, never mean. No violence or danger that would scare small children.
 
+## Worlds, cast and outfits
+
+- Pick one `world` for the whole story and only use that world's locations and anchors.
+- Keep the cast small (2–4 characters plus props). Give people an `outfit` that fits the place
+  (a sunhat at the beach, a party hat at a birthday). A cape + mask + emblem turns a kid into a pretend superhero
+  who can really `fly`. Save that for the big rescue moment.
+- Props must start somewhere sensible (a stall's rack or counter anchor). Props that need a world feature
+  (the coaster `cart` needs a `track`) only work in worlds that have it.
+
 ## Timing rules
 
 - `at` is seconds from the start of its scene and must be <= the scene `duration`.
 - Movement without `dur` takes distance/speed (walk ≈ 250 px/s, run ≈ 520 px/s). Give `dur` when timing matters.
+- A puppy `leap` can reach low `sky.*` anchors. It stays in the air only until its next action, so have someone
+  catch it (`held`) or have it `jump` back down right away. `fly` (people) can reach any `sky.*` anchor.
 - The coaster cart `ride` with `dur: D` reaches the peak at 0.38·D, the bottom of the drop at 0.55·D,
   and the second hill at 0.72·D (measured from when the ride starts).
 - Items move automatically: `buy` (item → buyer's hand), `give` / `tie` (item → target).

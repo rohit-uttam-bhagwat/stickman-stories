@@ -1,0 +1,139 @@
+{
+  "title": "Pip and the Runaway Kite",
+  "logline": "At the beach a gust steals Pip's new kite. Pip leaps off the pier to catch it, and a small caped kid swoops in to save the day.",
+  "world": "beach",
+  "fps": 30,
+  "cast": {
+    "hero": { "kind": "stickman", "start": "boardwalk.start", "facing": "right", "face": "happy", "outfit": { "hat": "sunhat", "hatColor": "#ffd166" } },
+    "pip": { "kind": "puppy", "start": "boardwalk.start-120", "facing": "right", "face": "happy" },
+    "kid": { "kind": "kid", "start": "sand.castle+90", "facing": "left", "face": "happy", "outfit": { "hat": "none", "cape": "#e63946", "mask": "#1d3557", "emblem": "star" } },
+    "kite": { "kind": "kite", "start": "kite_stall.rack", "color": "#ff595e" }
+  },
+  "scenes": [
+    {
+      "id": "arrival",
+      "note": "Sunny morning. Hero and Pip bounce down the boardwalk.",
+      "location": "boardwalk",
+      "timeOfDay": "day",
+      "duration": 5,
+      "music": { "mood": "playful", "intensity": 2 },
+      "camera": { "follow": "hero", "zoom": 1 },
+      "beats": [
+        { "at": 0, "fx": "title", "dur": 3.4 },
+        { "at": 0, "who": "hero", "do": "hop_walk", "to": "kite_stall.front", "dur": 4.3 },
+        { "at": 0.1, "who": "pip", "do": "hop_walk", "to": "kite_stall.front+100", "dur": 4.2 },
+        { "at": 4.4, "who": "hero", "do": "point", "target": "kite_stall.rack", "emote": "idea" },
+        { "at": 4.4, "who": "pip", "do": "hop", "emote": "note" }
+      ]
+    },
+    {
+      "id": "kite",
+      "note": "Hero buys a kite and they hurry to the windy sand.",
+      "location": "kite_stall",
+      "timeOfDay": "day",
+      "duration": 7,
+      "music": { "mood": "happy", "intensity": 2 },
+      "camera": { "follow": "hero", "zoom": 1.1 },
+      "beats": [
+        { "at": 0, "who": "hero", "do": "buy", "item": "kite", "target": "kite_stall.rack" },
+        { "at": 0.2, "who": "pip", "do": "idle" },
+        { "at": 1.1, "who": "hero", "do": "cheer", "face": "laugh" },
+        { "at": 1.2, "who": "pip", "do": "hop", "emote": "heart" },
+        { "at": 2.2, "who": "hero", "do": "hop_walk", "to": "sand.center", "dur": 4.6 },
+        { "at": 2.3, "who": "pip", "do": "hop_walk", "to": "sand.center+110", "dur": 4.5 }
+      ]
+    },
+    {
+      "id": "sand",
+      "note": "The kite soars. A caped kid plays superhero by the sandcastle. Then a big gust snaps the kite away.",
+      "location": "sand",
+      "timeOfDay": "day",
+      "duration": 8,
+      "music": { "mood": "happy", "intensity": 2 },
+      "camera": { "follow": "hero", "zoom": 1 },
+      "beats": [
+        { "at": 0, "fx": "wind", "dur": 2.5 },
+        { "at": 0, "who": "hero", "do": "look_up", "face": "happy" },
+        { "at": 0.4, "who": "kid", "do": "wave", "target": "hero" },
+        { "at": 1.0, "who": "pip", "do": "dig", "sfx": "giggle" },
+        { "at": 1.6, "who": "kid", "do": "strike_pose", "emote": "sparkle" },
+        { "at": 2.8, "who": "hero", "do": "laugh" },
+        { "at": 3.2, "who": "pip", "do": "look_up" },
+        { "at": 4.4, "fx": "wind", "dur": 3 },
+        { "at": 4.9, "who": "kite", "do": "float_away", "to": "sky.over_dunes", "dur": 3, "sfx": "whoosh" },
+        { "at": 5.0, "who": "hero", "do": "surprised", "face": "surprised", "emote": "!" },
+        { "at": 5.4, "who": "pip", "do": "jump", "face": "surprised" },
+        { "at": 6.2, "who": "hero", "do": "look_up", "face": "sad" },
+        { "at": 6.6, "who": "pip", "do": "bark", "face": "determined", "emote": "!" },
+        { "at": 7.0, "who": "kid", "do": "look_up", "face": "determined" }
+      ]
+    },
+    {
+      "id": "chase",
+      "note": "Everyone races toward the pier. Pip leaps off the end and catches the kite — and the caped kid flies in to catch Pip.",
+      "location": "pier",
+      "timeOfDay": "day",
+      "duration": 9,
+      "music": { "mood": "chase", "intensity": 3 },
+      "camera": { "follow": "pip", "zoom": 0.9 },
+      "beats": [
+        { "at": 0, "who": "kite", "do": "drift_to", "to": "sky.pier_low", "dur": 5 },
+        { "at": 0.2, "who": "pip", "do": "run", "to": "pier.end-450" },
+        { "at": 0.3, "who": "hero", "do": "run", "to": "pier.bench-250" },
+        { "at": 0.5, "who": "kid", "do": "strike_pose", "emote": "idea" },
+        { "at": 1.2, "who": "kid", "do": "fly", "to": "sky.over_sea", "sfx": "whoosh" },
+        { "at": 4.4, "who": "pip", "do": "look_up", "face": "determined" },
+        { "at": 4.4, "who": "hero", "do": "point", "target": "kite", "face": "scared" },
+        { "at": 5.0, "who": "kid", "do": "fly", "to": "sky.pier_low+60", "dur": 0.8 },
+        { "at": 5.1, "who": "pip", "do": "leap", "to": "sky.pier_low-40" },
+        { "at": 5.6, "who": "kite", "do": "attach", "target": "pip.mouth", "sfx": "ding" },
+        { "at": 5.9, "who": "pip", "do": "held", "target": "kid.arms", "face": "surprised", "emote": "!" },
+        { "at": 6.0, "fx": "sparkle", "target": "kid" },
+        { "at": 6.6, "who": "kid", "do": "fly", "to": "pier.bench+170", "dur": 1.4 },
+        { "at": 7.2, "who": "pip", "face": "laugh" },
+        { "at": 8.0, "who": "kid", "do": "strike_pose", "face": "happy" },
+        { "at": 8.1, "who": "hero", "do": "cheer", "face": "laugh" }
+      ]
+    },
+    {
+      "id": "thanks",
+      "note": "Pip hops down and gives the kite to the little hero. Big hugs.",
+      "location": "pier",
+      "timeOfDay": "day",
+      "duration": 6,
+      "music": { "mood": "triumphant", "intensity": 2 },
+      "camera": { "follow": "hero", "zoom": 1.2 },
+      "beats": [
+        { "at": 0, "who": "pip", "do": "jump", "to": "pier.bench+70" },
+        { "at": 0.2, "who": "hero", "do": "walk", "to": "pier.bench-60", "dur": 1.6 },
+        { "at": 0.8, "who": "kid", "do": "idle", "face": "happy" },
+        { "at": 1.9, "who": "pip", "do": "give", "item": "kite", "target": "kid" },
+        { "at": 2.8, "who": "kid", "do": "cheer", "face": "laugh", "emote": "heart" },
+        { "at": 2.9, "fx": "confetti", "dur": 2.5 },
+        { "at": 3.4, "who": "hero", "do": "hug", "target": "pip", "face": "love" },
+        { "at": 3.5, "who": "pip", "do": "hop", "face": "love", "emote": "heart" },
+        { "at": 3.6, "fx": "hearts", "target": "pip" }
+      ]
+    },
+    {
+      "id": "sunset",
+      "note": "Sunset on the pier. The kid flies the kite while Hero and Pip doze on the bench.",
+      "location": "pier",
+      "timeOfDay": "dusk",
+      "duration": 8,
+      "music": { "mood": "lullaby", "intensity": 1 },
+      "camera": { "follow": "hero", "zoom": 1, "lift": 120 },
+      "beats": [
+        { "at": 0, "who": "hero", "do": "sit", "to": "pier.bench" },
+        { "at": 0.2, "who": "kid", "do": "walk", "to": "pier.end-150", "dur": 2.4 },
+        { "at": 0.8, "who": "pip", "do": "lap", "target": "hero.lap" },
+        { "at": 1.0, "fx": "wind", "dur": 3 },
+        { "at": 1.6, "who": "hero", "do": "look_up", "face": "happy" },
+        { "at": 2.8, "who": "kid", "do": "look_up", "face": "happy", "emote": "note" },
+        { "at": 3.6, "who": "pip", "do": "sleep", "emote": "zzz" },
+        { "at": 5.0, "who": "hero", "do": "sleep", "emote": "zzz" },
+        { "at": 6.0, "fx": "the_end", "text": "The End", "dur": 2 }
+      ]
+    }
+  ]
+}

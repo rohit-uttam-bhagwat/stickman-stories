@@ -1,10 +1,9 @@
 import React, { useMemo } from 'react';
 import { AbsoluteFill, Audio, staticFile, useCurrentFrame } from 'remotion';
 import { loadFont } from '@remotion/google-fonts/Fredoka';
-import { BalloonFig, CartFig, IceCreamFig } from './components/Props';
-import { PuppyFig, StickmanFig } from './components/Characters';
+import { entity } from './catalog';
+import type { Outfit } from './catalog/types';
 import { Confetti, EmoteBubble, Fireworks, Hearts, Sparkle, TheEnd, TitleCard, Wind } from './components/Fx';
-import { Extras, FarLayer, MidLayer, Sky, WorldStatic } from './components/World';
 import { Evaluator, Frame } from './engine/evaluate';
 import { GROUND } from './engine/layout';
 import type { Story } from './engine/schema';
@@ -27,7 +26,7 @@ const rawCamera = (n: Norm, ev: Evaluator, t: number): Cam => {
     if (k.cam.lift !== undefined) lift = k.cam.lift;
   }
   const ids = Object.keys(n.story.cast);
-  follow = follow ?? ids.find((i) => n.kinds[i] === 'stickman') ?? ids[0];
+  follow = follow ?? ids.find((i) => entity(n.kinds[i]).category === 'character') ?? ids[0];
   const f = ev.frame(follow, Math.max(0, t));
   const z = zoom;
   let cy = GROUND - 340 / z;
@@ -61,45 +60,38 @@ const layerTransform = (c: Cam, f: number) => {
   return `translate(960 540) scale(${z}) translate(${-c.cx * f} ${-(540 + (c.cy - 540) * f)})`;
 };
 
-// ---------- Entity rendering ----------
+// ---------- Entities ----------
 const zOf = (f: Frame, frames: Record<string, Frame>): number => {
-  if (f.kind === 'balloon') return 9;
-  if (f.kind === 'icecream') return 8;
-  if (f.kind === 'cart') return 5;
+  const m = entity(f.kind);
+  if (m.category === 'prop') return m.z;
   if (f.attach) {
     const p = frames[f.attach.parent];
-    if (p?.kind === 'cart') return 4 + (f.kind === 'puppy' ? 0.1 : 0);
-    return (p ? zOf(p, frames) : 6) + 0.05;
+    if (p && entity(p.kind).category === 'prop') return entity(p.kind).z - 1 + (m.z - 6);
+    return (p ? zOf(p, frames) : m.z) + 0.05;
   }
-  return f.kind === 'puppy' ? 6.2 : f.kind === 'kid' ? 6.0 : 6.1;
+  return m.z;
 };
 
-const Entity: React.FC<{ f: Frame; t: number; night: number; color?: string }> = ({ f, t, night, color }) => {
+const Entity: React.FC<{ f: Frame; t: number; night: number; color?: string; outfit?: Outfit }> = ({ f, t, night, color, outfit }) => {
   if (!f.visible) return null;
-  if (f.kind === 'balloon' && f.balloon) return <BalloonFig x={f.x} y={f.y} ax={f.balloon.ax} ay={f.balloon.ay} color={color} />;
-  const inner = (() => {
-    switch (f.kind) {
-      case 'stickman': case 'kid':
-        return <StickmanFig pose={f.pose!} face={f.face} t={t} outline={night} color={color} hat={f.kind === 'kid' ? '#ff9f1c' : undefined} />;
-      case 'puppy': return <PuppyFig p={f.pup!} face={f.face} t={t} outline={night} />;
-      case 'icecream': return <IceCreamFig onHead={!!f.ice?.onHead} spin={f.ice?.spin ?? 0} />;
-      case 'cart': return <CartFig />;
-      default: return null;
-    }
-  })();
-  const flip = f.kind === 'cart' ? 1 : f.facing;
+  const m = entity(f.kind);
+  const inner = <m.Draw f={f} t={t} night={night} color={color} outfit={outfit} />;
+  if (m.drawsInWorld) return inner;
   return (
     <g transform={`translate(${f.x.toFixed(2)} ${f.y.toFixed(2)}) rotate(${f.rot.toFixed(2)})`}>
-      <g transform={`scale(${flip * f.scale} ${f.scale})`}>{inner}</g>
+      <g transform={`scale(${f.facing * f.scale} ${f.scale})`}>{inner}</g>
     </g>
   );
 };
+
+const FLOATER_COLORS = ['#ff4d6d', '#ffd60a', '#4cc9f0', '#c77dff'];
 
 export const StoryVideo: React.FC<StoryProps> = ({ story, audio = true }) => {
   const frame = useCurrentFrame();
   const n = useMemo(() => normalize(story), [story]);
   const t = frame / n.fps;
   const ev = new Evaluator(n);
+  const w = n.world;
   const L = lightAt(n, t);
   const night = Math.max(0, Math.min(1, L - 1));
   const cam = cameraAt(n, ev, t);
@@ -108,41 +100,40 @@ export const StoryVideo: React.FC<StoryProps> = ({ story, audio = true }) => {
   const frames: Record<string, Frame> = {};
   for (const id of ids) frames[id] = ev.frame(id, t);
   const order = [...ids].sort((a, b) => zOf(frames[a], frames) - zOf(frames[b], frames));
-  const balloonTaken = ids.some((id) => n.kinds[id] === 'balloon' && (frames[id].attach || n.segs[id].some((s) => s.start <= t)));
+  const colorOf = (id: string) => {
+    const c = story.cast[id];
+    if (c.color) return c.color;
+    if (c.kind === 'balloon') return FLOATER_COLORS[ids.filter((i) => story.cast[i].kind === 'balloon').indexOf(id) % 4];
+    return undefined;
+  };
 
   const headPos = (id: string): [number, number] => {
-    const f = frames[id];
-    if (f.kind === 'stickman' || f.kind === 'kid' || f.kind === 'puppy') return ev.point(id, 'head', t);
-    return [f.x, f.y - 60];
+    const m = entity(n.kinds[id]);
+    if (m.points.includes('head')) return ev.point(id, 'head', t);
+    return [frames[id].x, frames[id].y - 60];
   };
 
   const duskTint = Math.max(0, 1 - Math.abs(L - 1)) * 0.12;
   const nightTint = night * 0.28;
-  const balloonColors = ['#ff4d6d', '#ffd60a', '#4cc9f0', '#c77dff'];
+  const layer = { L, t, n };
 
   return (
     <AbsoluteFill style={{ backgroundColor: '#000', fontFamily }}>
       {audio && <Audio src={staticFile('music.wav')} />}
       <svg viewBox="0 0 1920 1080" width="100%" height="100%" style={{ fontFamily }}>
-        <Sky L={L} t={t} />
+        <w.Sky L={L} t={t} />
         <g transform={layerTransform(cam, 0.3)}>
-          <FarLayer L={L} t={t} />
+          <w.Far {...layer} />
         </g>
         <g transform={layerTransform(cam, 0.6)}>
-          <MidLayer L={L} t={t} />
+          <w.Mid {...layer} />
         </g>
         <g transform={layerTransform(cam, 1)}>
-          <WorldStatic L={L} t={t} balloonTaken={balloonTaken} />
-          <Extras t={t} L={L} />
+          <w.Ground {...layer} />
           {order.map((id) => (
-            <Entity
-              key={id}
-              f={frames[id]}
-              t={t}
-              night={night}
-              color={n.kinds[id] === 'balloon' ? balloonColors[ids.filter((i) => n.kinds[i] === 'balloon').indexOf(id) % 4] : story.cast[id].color}
-            />
+            <Entity key={id} f={frames[id]} t={t} night={night} color={colorOf(id)} outfit={story.cast[id].outfit} />
           ))}
+          {w.Front && <w.Front {...layer} />}
         </g>
 
         {/* time-of-day tint over the world */}
@@ -157,7 +148,7 @@ export const StoryVideo: React.FC<StoryProps> = ({ story, audio = true }) => {
           return null;
         })}
 
-        {/* world-space effects + emotes (drawn above the tint so they pop) */}
+        {/* world-space effects + emotes (above the tint so they pop) */}
         <g transform={layerTransform(cam, 1)}>
           {n.fx.map((e, i) => {
             if ((e.fx !== 'sparkle' && e.fx !== 'hearts') || !e.target) return null;

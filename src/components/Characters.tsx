@@ -1,6 +1,7 @@
 import React from 'react';
 import { Pose, PupPose, SIZE, joints } from '../engine/rigs';
 import type { Face } from '../engine/schema';
+import type { Outfit } from '../catalog/types';
 
 const INK = '#1d1d24';
 
@@ -78,14 +79,50 @@ const StickFace: React.FC<{ cx: number; cy: number; face: Face; t: number; color
   );
 };
 
-export const StickmanFig: React.FC<{ pose: Pose; face: Face; t: number; color?: string; outline?: number; hat?: string }> = ({ pose, face, t, color = INK, outline = 0, hat }) => {
+const Hat: React.FC<{ kind: NonNullable<Outfit['hat']>; c: string; x: number; y: number }> = ({ kind, c, x, y }) => {
+  const r = SIZE.headR;
+  switch (kind) {
+    case 'cap':
+      return <g><path d={`M ${x - r} ${y - 4} Q ${x} ${y - r - 14} ${x + r} ${y - 4} Z`} fill={c} /><path d={`M ${x + 4} ${y - 6} Q ${x + 22} ${y - 9} ${x + 32} ${y - 3}`} stroke={c} strokeWidth={6} strokeLinecap="round" fill="none" /></g>;
+    case 'sunhat':
+      return <g><ellipse cx={x} cy={y - 10} rx={r + 20} ry={7} fill={c} /><path d={`M ${x - r + 4} ${y - 10} Q ${x} ${y - r - 22} ${x + r - 4} ${y - 10} Z`} fill={c} /><path d={`M ${x - r + 4} ${y - 13} L ${x + r - 4} ${y - 13}`} stroke="#ff4d6d" strokeWidth={4} /></g>;
+    case 'bow':
+      return <g transform={`translate(${x + 4} ${y - r - 2})`}><path d="M 0 0 L -15 -10 L -15 10 Z M 0 0 L 15 -10 L 15 10 Z" fill={c} /><circle r={4} fill={c} /></g>;
+    case 'crown':
+      return <path d={`M ${x - 16} ${y - r + 2} L ${x - 16} ${y - r - 18} L ${x - 8} ${y - r - 8} L ${x} ${y - r - 22} L ${x + 8} ${y - r - 8} L ${x + 16} ${y - r - 18} L ${x + 16} ${y - r + 2} Z`} fill={c} stroke="#b8860b" strokeWidth={2} />;
+    case 'party':
+      return <g><path d={`M ${x - 13} ${y - r + 4} L ${x + 2} ${y - r - 34} L ${x + 15} ${y - r + 4} Z`} fill={c} /><circle cx={x + 2} cy={y - r - 36} r={5} fill="#ffd60a" /></g>;
+    case 'helmet':
+      return <g><path d={`M ${x - r - 3} ${y + 2} Q ${x - r - 3} ${y - r - 6} ${x} ${y - r - 6} Q ${x + r + 3} ${y - r - 6} ${x + r + 3} ${y + 2} L ${x + r - 8} ${y - 2} L ${x - r + 4} ${y - 2} Z`} fill={c} /><path d={`M ${x - 4} ${y - r - 6} L ${x - 4} ${y - r - 18}`} stroke={c} strokeWidth={5} strokeLinecap="round" /></g>;
+    default:
+      return null;
+  }
+};
+
+const Emblem: React.FC<{ kind: NonNullable<Outfit['emblem']>; x: number; y: number }> = ({ kind, x, y }) => {
+  if (kind === 'star') return <path transform={`translate(${x} ${y})`} d="M 0 -10 L 3 -3 L 10 -3 L 4 2 L 6 10 L 0 5 L -6 10 L -4 2 L -10 -3 L -3 -3 Z" fill="#ffd60a" stroke="#b8860b" strokeWidth={1.5} />;
+  if (kind === 'bolt') return <path transform={`translate(${x} ${y})`} d="M 3 -12 L -6 2 L 0 2 L -3 12 L 7 -3 L 1 -3 Z" fill="#ffd60a" stroke="#b8860b" strokeWidth={1.5} />;
+  if (kind === 'heart') return <path transform={`translate(${x} ${y})`} d="M 0 9 L -9 0 A 5 5 0 0 1 0 -6 A 5 5 0 0 1 9 0 Z" fill="#ff4d6d" />;
+  return null;
+};
+
+export const StickmanFig: React.FC<{ pose: Pose; face: Face; t: number; color?: string; outline?: number; outfit?: Outfit }> = ({ pose, face, t, color = INK, outline = 0, outfit }) => {
   const j = joints(pose);
+  const lr = (pose.lean * Math.PI) / 180;
+  const up: [number, number] = [Math.sin(lr), -Math.cos(lr)];
+  const bk: [number, number] = [-Math.cos(lr), -Math.sin(lr)];
+  const capeWave = 8 * Math.sin(t * 7);
+  const s = j.shoulder;
+  const cape = outfit?.cape
+    ? `M ${s[0]} ${s[1]} Q ${s[0] - up[0] * 40 + bk[0] * (20 + capeWave / 2)} ${s[1] - up[1] * 40 + bk[1] * (20 + capeWave / 2)} ${s[0] - up[0] * 88 + bk[0] * (30 + capeWave)} ${s[1] - up[1] * 88 + bk[1] * (30 + capeWave)} L ${s[0] - up[0] * 74 + bk[0] * 2} ${s[1] - up[1] * 74 + bk[1] * 2} Z`
+    : null;
   const line = (pts: [number, number][]) => `M ${pts.map((p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' L ')}`;
   const back = [line([j.shoulder, j.elbowB, j.handB]), line([j.hip, j.kneeB, j.footB])];
   const front = [line([j.hip, j.neck]), line([j.shoulder, j.elbowF, j.handF]), line([j.hip, j.kneeF, j.footF])];
   const sw = 9;
   return (
     <g strokeLinecap="round" strokeLinejoin="round" fill="none">
+      {cape && <path d={cape} fill={outfit!.cape} stroke="none" opacity={0.95} />}
       {outline > 0 && (
         <g stroke="#fff6d8" strokeWidth={sw + 6} opacity={outline * 0.55}>
           {[...back, ...front].map((d, i) => <path key={i} d={d} />)}
@@ -99,8 +136,16 @@ export const StickmanFig: React.FC<{ pose: Pose; face: Face; t: number; color?: 
         {front.map((d, i) => <path key={i} d={d} />)}
         <circle cx={j.head[0]} cy={j.head[1]} r={SIZE.headR} fill="#fffaf0" />
       </g>
-      {hat && <path d={`M ${j.head[0] - 22} ${j.head[1] - 10} Q ${j.head[0]} ${j.head[1] - 34} ${j.head[0] + 22} ${j.head[1] - 10} Z`} fill={hat} stroke="none" />}
+      {outfit?.emblem && outfit.emblem !== 'none' && <Emblem kind={outfit.emblem} x={s[0] - up[0] * 22 + 4} y={s[1] - up[1] * 22} />}
+      {outfit?.mask && (
+        <g>
+          <rect x={j.head[0] - 20} y={j.head[1] - 11} width={40} height={12} rx={6} fill={outfit.mask} />
+          <circle cx={j.head[0] + 9} cy={j.head[1] - 4} r={4.5} fill="#fffaf0" />
+          <circle cx={j.head[0] - 1} cy={j.head[1] - 4} r={4} fill="#fffaf0" />
+        </g>
+      )}
       <StickFace cx={j.head[0]} cy={j.head[1]} face={face} t={t} color={color} />
+      {outfit?.hat && outfit.hat !== 'none' && <Hat kind={outfit.hat} c={outfit.hatColor ?? '#ff6b8b'} x={j.head[0]} y={j.head[1]} />}
     </g>
   );
 };

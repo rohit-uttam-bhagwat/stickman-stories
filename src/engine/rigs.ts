@@ -99,6 +99,13 @@ export const P = {
   wave: (t: number): Pose => ({ ...base, armFU: 150, armFL: 160 + 30 * Math.sin(t * 12) }),
   lookUp: (): Pose => ({ ...base, lean: -6, head: -25 }),
   surprised: (): Pose => ({ ...base, lean: -12, head: -8, armFU: 120, armFL: 150, armBU: 110, armBL: 140 }),
+  fly: (t: number): Pose => ({
+    // body nearly horizontal; arms reach ahead along the body, legs trail behind
+    lean: 72, head: -35, armFU: 110, armFL: 104, armBU: 100, armBL: 96,
+    legFU: -66 + 5 * Math.sin(t * 9), legFL: -74, legBU: -76 - 5 * Math.sin(t * 9), legBL: -82,
+  }),
+  hover: (t: number): Pose => ({ ...base, lean: -4, armFU: 120, armFL: 140, armBU: 110, armBL: 130, legFU: 10 + 4 * Math.sin(t * 4), legFL: -10, legBU: -6, legBL: -20 }),
+  strikePose: (t: number): Pose => ({ ...base, lean: -3 + Math.sin(t * 2), head: -6, armFU: 40, armFL: -40, armBU: -40, armBL: 40, legFU: 16, legFL: 8, legBU: -16, legBL: -8 }),
   dance: (t: number): Pose => ({
     ...base, lean: 10 * Math.sin(t * 8), armFU: 120 + 40 * Math.sin(t * 8), armFL: 150, armBU: 120 - 40 * Math.sin(t * 8), armBL: 150,
     legFU: 15 + 15 * Math.sin(t * 8), legFL: 0, legBU: -15 + 15 * Math.sin(t * 8), legBL: -10,

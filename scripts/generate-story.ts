@@ -2,7 +2,7 @@
 // the validation errors until it passes.
 //
 // Usage:
-//   tsx scripts/generate-story.ts --idea "Pip loses a kite at the park" --provider groq [--model ...] [--out stories/x/story.json]
+//   tsx scripts/generate-story.ts --idea "Pip loses a kite at the park" --provider groq [--world beach] [--model ...] [--out stories/x/story.json]
 // Env: GEMINI_API_KEY | GROQ_API_KEY | OPENROUTER_API_KEY (depending on --provider)
 //
 // NOTE: provider calls are written against the public REST APIs but have not been exercised with
@@ -10,6 +10,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { WORLDS } from '../src/catalog';
 import { parseStory } from '../src/engine/schema';
 import { SCHEMA_EXAMPLE, buildVocabulary } from './vocab';
 
@@ -24,18 +25,26 @@ const provider = (opt('provider') ?? 'groq') as 'gemini' | 'groq' | 'openrouter'
 const DEFAULT_MODELS = { gemini: 'gemini-2.5-flash', groq: 'llama-3.3-70b-versatile', openrouter: 'meta-llama/llama-3.3-70b-instruct:free' };
 const model = opt('model') ?? process.env.STORY_MODEL ?? DEFAULT_MODELS[provider];
 
+const worldId = opt('world') || undefined; // omit = let the LLM pick any registered world
 if (!idea) {
-  console.error('Usage: tsx scripts/generate-story.ts --idea "..." [--provider gemini|groq|openrouter] [--model m] [--out path]');
+  console.error('Usage: tsx scripts/generate-story.ts --idea "..." [--provider gemini|groq|openrouter] [--world id] [--model m] [--out path]');
   process.exit(2);
 }
+if (worldId && !WORLDS[worldId]) {
+  console.error(`Unknown world "${worldId}". Registered: ${Object.keys(WORLDS).join(', ')}`);
+  process.exit(2);
+}
+// One complete example story, preferably set in the requested world.
+const EXAMPLES: Record<string, string> = { park: 'pip-runaway-balloon', beach: 'pip-and-the-kite' };
+const example = EXAMPLES[worldId ?? 'park'] ?? EXAMPLES.park;
 
 const system = [
   readFileSync(join(root, 'prompts', 'story.md'), 'utf8'),
   '## SCHEMA',
   SCHEMA_EXAMPLE,
-  buildVocabulary(),
+  buildVocabulary(worldId),
   '## EXAMPLE STORY (follow its level of detail)',
-  readFileSync(join(root, 'stories', 'pip-runaway-balloon', 'story.json'), 'utf8'),
+  readFileSync(join(root, 'stories', example, 'story.json'), 'utf8'),
 ].join('\n\n');
 
 type Msg = { role: 'system' | 'user' | 'assistant'; content: string };
@@ -79,7 +88,7 @@ const extractJson = (text: string) => {
 
 const messages: Msg[] = [
   { role: 'system', content: system },
-  { role: 'user', content: `Write a new story about: ${idea}` },
+  { role: 'user', content: `Write a new story about: ${idea}${worldId ? `\nSet it in world "${worldId}" (story.world = "${worldId}").` : ''}` },
 ];
 for (let attempt = 1; attempt <= 4; attempt++) {
   console.log(`✍  attempt ${attempt} (${provider} / ${model})`);

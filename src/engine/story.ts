@@ -1,6 +1,8 @@
 // Turns a validated story into a global timeline: per-entity action segments, attachments,
 // faces, emotes, effects, sounds, camera and lighting keys. Pure TS (used by video + music).
-import type { Beat, CameraSpec, Emote, Face, FxId, Kind, Mood, SfxId, Story } from './schema';
+import { entity, world as worldOf } from '../catalog';
+import type { ActionDef } from '../catalog/types';
+import type { Beat, CameraSpec, Emote, Face, FxId, Mood, SfxId, Story } from './schema';
 import { parseRef } from './schema';
 
 export type NBeat = Beat & { t: number; scene: number; auto?: boolean };
@@ -9,52 +11,12 @@ export type AttachIv = { child: string; parent: string; point: string; start: nu
 export type FxEvent = { t: number; fx: FxId; dur: number; target?: string; text?: string };
 export type SfxEvent = { t: number; sfx: SfxId; dur: number };
 
-// Default duration (s), sound and face for actions. dur null = until the next action / based on distance.
-export const ACTION_DEFAULTS: Record<string, { dur?: number; sfx?: SfxId; face?: Face }> = {
-  jump: { dur: 0.6, sfx: 'boing' },
-  jump_over: { dur: 0.75, sfx: 'boing' },
-  leap: { dur: 0.55, sfx: 'boing' },
-  hop_out: { dur: 0.7, sfx: 'boing' },
-  ride: { dur: 0.6 },
-  buy: { dur: 0.9, sfx: 'ding' },
-  give: { dur: 0.9, sfx: 'chime' },
-  tie: { dur: 1.0 },
-  nod: { dur: 1.0 },
-  shake_head: { dur: 1.0 },
-  surprised: { dur: 0.5, face: 'surprised' },
-  laugh: { sfx: 'giggle', face: 'laugh' },
-  cry: { face: 'sad' },
-  sad: { face: 'sad' },
-  sleep: { face: 'sleep', sfx: 'snore' },
-  wheee: { face: 'laugh' },
-  cheer: { face: 'laugh' },
-  dance: { face: 'happy' },
-  bark: { dur: 0.6, sfx: 'bark' },
-  bump: { dur: 0.7, sfx: 'thud' },
-  float: { dur: 2.0, sfx: 'slide_up' },
-  splat: { dur: 0.45, sfx: 'splat' },
-  attach: { dur: 0.35 },
-  float_away: { dur: 4.0 },
-  drift_to: { dur: 3.0 },
-  held: { dur: 0.35 },
-  lap: { dur: 0.5 },
-};
+// Action metadata (duration, sound, face, move/attach flags) comes from the catalog modules.
+export const actionDef = (kind: string, action: string): ActionDef | undefined => entity(kind).actions[action];
 
-// Which point an item/child attaches to by default.
-export const defaultPoint = (child: Kind, parent: Kind, action: string): string => {
-  if (parent === 'cart') return child === 'puppy' ? 'seat2' : 'seat1';
-  if (child === 'balloon') return parent === 'puppy' ? (action === 'tie' ? 'collar' : 'mouth') : 'handB';
-  if (child === 'icecream') return action === 'splat' ? 'head' : 'handF';
-  if (child === 'puppy') return action === 'lap' ? 'lap' : 'arms';
-  return 'handF';
-};
-
-export const ATTACHING: Record<string, boolean> = { attach: true, ride: true, held: true, lap: true, splat: true };
-// Actions that move an entity under its own power, ending any attachment.
-export const DETACHING: Record<string, boolean> = {
-  walk: true, run: true, hop_walk: true, jump: true, jump_over: true, leap: true, hop_out: true, sit: true,
-  float_away: true, drift_to: true, hover: true, hide: true, float: true,
-};
+// Which point on the parent a child attaches to by default (the child module decides).
+export const defaultPoint = (child: string, parent: string, action: string): string =>
+  entity(child).attachPointFor?.(parent, action) ?? entity(parent).points[0] ?? 'handF';
 
 export type Norm = ReturnType<typeof normalize>;
 
@@ -67,7 +29,7 @@ export const normalize = (story: Story) => {
     acc += s.duration;
   }
   const total = acc;
-  const kinds: Record<string, Kind> = {};
+  const kinds: Record<string, string> = {};
   for (const [id, c] of Object.entries(story.cast)) kinds[id] = c.kind;
 
   // Global beats
@@ -94,7 +56,7 @@ export const normalize = (story: Story) => {
   for (const id of Object.keys(story.cast)) segs[id] = [];
   for (const b of beats) {
     if (!b.who || !b.do) continue;
-    segs[b.who].push({ who: b.who, action: b.do, beat: b, start: b.t, end: total, dur: b.dur ?? ACTION_DEFAULTS[b.do]?.dur ?? null });
+    segs[b.who].push({ who: b.who, action: b.do, beat: b, start: b.t, end: total, dur: b.dur ?? actionDef(kinds[b.who], b.do)?.dur ?? null });
   }
   for (const list of Object.values(segs)) {
     list.sort((a, b) => a.start - b.start);
@@ -105,12 +67,11 @@ export const normalize = (story: Story) => {
   const attaches: AttachIv[] = [];
   for (const [id, list] of Object.entries(segs)) {
     list.forEach((s, i) => {
-      if (!ATTACHING[s.action] || !s.beat.target) return;
-      if (s.action === 'ride' && kinds[id] === 'cart') return;
+      if (!actionDef(kinds[id], s.action)?.attach || !s.beat.target) return;
       const r = parseRef(s.beat.target)!;
       const [pid, point] = r.name.split('.');
       const start = s.action === 'splat' ? s.start + (s.dur ?? 0.45) : s.start;
-      const next = list.slice(i + 1).find((o) => DETACHING[o.action] || ATTACHING[o.action]);
+      const next = list.slice(i + 1).find((o) => actionDef(kinds[id], o.action)?.move || actionDef(kinds[id], o.action)?.attach);
       attaches.push({ child: id, parent: pid, point: point ?? defaultPoint(kinds[id], kinds[pid], s.action), start, end: next ? next.start : total + 1 });
     });
   }
@@ -121,7 +82,7 @@ export const normalize = (story: Story) => {
   for (const [id, c] of Object.entries(story.cast)) faces[id] = [{ t: -1, face: c.face }];
   for (const b of beats) {
     if (!b.who) continue;
-    const auto = b.do ? ACTION_DEFAULTS[b.do]?.face : undefined;
+    const auto = b.do ? actionDef(kinds[b.who], b.do)?.face : undefined;
     if (auto) faces[b.who].push({ t: b.t, face: auto });
     if (b.face) faces[b.who].push({ t: b.t + 0.001, face: b.face });
     if (b.emote) emotes.push({ t: b.t, who: b.who, emote: b.emote });
@@ -140,7 +101,7 @@ export const normalize = (story: Story) => {
   const sfx: SfxEvent[] = [];
   for (const b of beats) {
     if (b.auto) continue;
-    const s = b.sfx ?? (b.do ? ACTION_DEFAULTS[b.do]?.sfx : undefined);
+    const s = b.sfx ?? (b.do && b.who ? actionDef(kinds[b.who], b.do)?.sfx : undefined);
     if (s && s !== 'none') sfx.push({ t: b.t, sfx: s, dur: b.dur ?? 1 });
     if (b.who && kinds[b.who] === 'cart' && b.do === 'ride') sfx.push({ t: b.t, sfx: 'clack', dur: (b.dur ?? 8) * 0.38 });
   }
@@ -163,7 +124,7 @@ export const normalize = (story: Story) => {
 
   const music = story.scenes.map((s, i) => ({ start: sceneStarts[i], dur: s.duration, mood: s.music.mood as Mood, intensity: s.music.intensity }));
 
-  return { story, fps, total, sceneStarts, kinds, beats, segs, attaches, faces, emotes, fx, sfx, camKeys, lightKeys, music };
+  return { story, world: worldOf(story.world), fps, total, sceneStarts, kinds, beats, segs, attaches, faces, emotes, fx, sfx, camKeys, lightKeys, music };
 };
 
 export const lightAt = (n: Norm, t: number) => {

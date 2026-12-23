@@ -1,21 +1,31 @@
-// Prints the vocabulary the engine understands (for LLM prompts or for humans writing stories).
-// Usage: tsx scripts/vocab.ts > vocab.md
-import { ANCHORS, LOCATIONS } from '../src/engine/layout';
-import { ACTIONS, ACTION_HELP, EMOTES, FACES, FX, KINDS, MOODS, POINTS, SFX, TIMES } from '../src/engine/schema';
+// Prints the vocabulary the engine understands, straight from the catalog.
+// Usage: tsx scripts/vocab.ts [world]      (no world = everything)
+import { ENTITIES, WORLDS } from '../src/catalog';
+import { EMBLEMS, EMOTES, FACES, FX, HATS, MOODS, SFX, TIMES } from '../src/engine/schema';
 
-export const buildVocabulary = () => {
-  const lines: string[] = [];
-  lines.push('## VOCABULARY', '');
-  lines.push('### Cast kinds and their actions');
-  for (const k of KINDS) lines.push(`- **${k}**: ${ACTIONS[k].map((a) => `\`${a}\``).join(', ')}`);
-  lines.push('', '### What actions mean');
-  for (const [a, h] of Object.entries(ACTION_HELP)) lines.push(`- \`${a}\`: ${h}`);
-  lines.push('', '### Locations (scene.location) — one continuous park, left to right');
-  for (const [id, l] of Object.entries(LOCATIONS)) lines.push(`- \`${id}\` (x≈${l.x}): ${l.label}`);
-  lines.push('', '### Anchors (for `to`, `target`, cast `start`). Add an offset like `lawn.center+100`.');
-  for (const [id, a] of Object.entries(ANCHORS)) lines.push(`- \`${id}\`: ${a.note}`);
-  lines.push('', '### Entity references: `<castId>` or `<castId>.<point>` with points: ' + POINTS.map((p) => `\`${p}\``).join(', '));
-  lines.push('', `### faces: ${FACES.join(', ')}`);
+export const buildVocabulary = (worldId?: string) => {
+  const lines: string[] = ['## VOCABULARY', ''];
+  const worlds = worldId ? [WORLDS[worldId]].filter(Boolean) : Object.values(WORLDS);
+  lines.push('### Worlds (story.world) and their locations / anchors');
+  for (const w of worlds) {
+    lines.push('', `#### world \`${w.id}\` — ${w.description}${w.features.length ? ` Features: ${w.features.join(', ')}.` : ''}`);
+    lines.push('Locations (scene.location), left to right:');
+    for (const [id, l] of Object.entries(w.locations)) lines.push(`- \`${id}\` (x≈${l.x}): ${l.label}`);
+    lines.push('Anchors (for `to`, `target`, cast `start`; add an offset like `sand.center+100`):');
+    for (const [id, a] of Object.entries(w.anchors)) lines.push(`- \`${id}\`: ${a.note}`);
+    if (w.track) lines.push(`Track ride timing: ${w.track.rideNote}.`);
+    if (w.defaultCast) lines.push(`Suggested starts: ${Object.entries(w.defaultCast).map(([k, v]) => `${k} → \`${v}\``).join(', ')}`);
+  }
+  lines.push('', '### Cast kinds (cast.<id>.kind)');
+  for (const m of Object.values(ENTITIES)) {
+    if (worldId && m.requires?.some((r) => !WORLDS[worldId]?.features.includes(r))) continue;
+    lines.push('', `#### \`${m.kind}\` (${m.category}) — ${m.description}${m.requires ? ` Needs world feature: ${m.requires.join(', ')}.` : ''}`);
+    if (m.points.length) lines.push(`Points others can attach to: ${m.points.map((p) => `\`${m.kind === 'cart' ? 'cart' : '<id>'}.${p}\``).join(', ')}`);
+    lines.push('Actions:');
+    for (const [a, d] of Object.entries(m.actions)) lines.push(`- \`${a}\`: ${d.help}${d.dur ? ` (${d.dur}s)` : ''}`);
+  }
+  lines.push('', '### Outfits (people only): `{ "hat": "' + HATS.join('|') + '", "hatColor": "#hex", "cape": "#hex", "mask": "#hex", "emblem": "' + EMBLEMS.join('|') + '" }`');
+  lines.push(`### faces: ${FACES.join(', ')}`);
   lines.push(`### emotes: ${EMOTES.map((e) => `"${e}"`).join(', ')}`);
   lines.push(`### fx: ${FX.join(', ')}`);
   lines.push(`### sfx: ${SFX.join(', ')}`);
@@ -28,8 +38,9 @@ export const buildVocabulary = () => {
 export const SCHEMA_EXAMPLE = `{
   "title": "string (<= 60 chars)",
   "logline": "one sentence",
+  "world": "<world id>",
   "fps": 30,
-  "cast": { "<id>": { "kind": "stickman|kid|puppy|balloon|icecream|cart", "start": "<anchor>", "facing": "left|right", "face": "happy" } },
+  "cast": { "<id>": { "kind": "<kind>", "start": "<anchor>", "facing": "left|right", "face": "happy", "outfit": { "hat": "cap" } } },
   "scenes": [
     { "id": "snake_case", "location": "<location>", "timeOfDay": "day|dusk|night", "duration": 6,
       "music": { "mood": "<mood>", "intensity": 2 }, "camera": { "follow": "<id>", "zoom": 1 },
@@ -39,4 +50,4 @@ export const SCHEMA_EXAMPLE = `{
 }`;
 
 const isMain = process.argv[1]?.replace(/\\/g, '/').endsWith('scripts/vocab.ts');
-if (isMain) console.log(buildVocabulary());
+if (isMain) console.log(buildVocabulary(process.argv[2]));
