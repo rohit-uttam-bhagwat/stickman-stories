@@ -1,0 +1,227 @@
+{
+  "title": "Pip and the Runaway Balloon",
+  "logline": "A stickman and his puppy chase a runaway balloon across a theme park, then give it away to someone who needs it more.",
+  "fps": 30,
+  "cast": {
+    "hero": { "kind": "stickman", "start": "gate.start", "facing": "right", "face": "happy" },
+    "pip": { "kind": "puppy", "start": "gate.start-120", "facing": "right", "face": "happy" },
+    "kid": { "kind": "kid", "start": "plaza.kid", "facing": "left", "face": "sad" },
+    "balloon": { "kind": "balloon", "start": "balloon_stall.bunch" },
+    "icecream": { "kind": "icecream", "start": "snack_stall.counter" },
+    "cart": { "kind": "cart", "start": "coaster.cart" }
+  },
+  "scenes": [
+    {
+      "id": "arrival",
+      "note": "Morning. Hero and Pip bounce through the park gate.",
+      "location": "gate",
+      "timeOfDay": "day",
+      "duration": 6,
+      "music": { "mood": "playful", "intensity": 2 },
+      "camera": { "follow": "hero", "zoom": 1 },
+      "beats": [
+        { "at": 0, "fx": "title", "dur": 3.6 },
+        { "at": 0, "who": "hero", "do": "hop_walk", "to": "gate.inside", "dur": 4.4 },
+        { "at": 0.1, "who": "pip", "do": "hop_walk", "to": "gate.inside+100", "dur": 4.3 },
+        { "at": 4.6, "who": "hero", "do": "look_around" },
+        { "at": 4.6, "who": "pip", "do": "hop", "emote": "note" },
+        { "at": 5.3, "who": "hero", "do": "point", "target": "balloon_stall.front", "emote": "idea" }
+      ]
+    },
+    {
+      "id": "balloon",
+      "note": "Hero buys a balloon and ties it to Pip, who floats right off the ground.",
+      "location": "balloon_stall",
+      "timeOfDay": "day",
+      "duration": 8,
+      "music": { "mood": "playful", "intensity": 2 },
+      "camera": { "follow": "hero", "zoom": 1.1 },
+      "beats": [
+        { "at": 0, "who": "hero", "do": "walk", "to": "balloon_stall.front", "dur": 2.6 },
+        { "at": 0, "who": "pip", "do": "run", "to": "balloon_stall.front+110", "dur": 2.0 },
+        { "at": 2.1, "who": "pip", "do": "hop", "emote": "heart" },
+        { "at": 2.9, "who": "hero", "do": "buy", "item": "balloon", "target": "balloon_stall.bunch" },
+        { "at": 3.9, "who": "pip", "do": "idle" },
+        { "at": 4.0, "who": "hero", "do": "tie", "item": "balloon", "target": "pip" },
+        { "at": 5.0, "who": "pip", "do": "float", "dur": 2.4, "face": "surprised", "emote": "!" },
+        { "at": 5.2, "who": "hero", "do": "surprised", "emote": "!" },
+        { "at": 5.8, "who": "hero", "do": "laugh" },
+        { "at": 6.2, "who": "pip", "face": "laugh" },
+        { "at": 7.4, "who": "pip", "do": "idle", "face": "happy", "sfx": "boing" }
+      ]
+    },
+    {
+      "id": "ice_cream",
+      "note": "Hero gets ice cream. Pip wags into him and the scoop lands splat on Hero's head.",
+      "location": "snack_stall",
+      "timeOfDay": "day",
+      "duration": 8,
+      "music": { "mood": "playful", "intensity": 2 },
+      "camera": { "follow": "hero", "zoom": 1.2 },
+      "beats": [
+        { "at": 0, "who": "hero", "do": "walk", "to": "snack_stall.front", "dur": 3.0, "face": "happy" },
+        { "at": 0.2, "who": "pip", "do": "hop_walk", "to": "snack_stall.front+110", "dur": 2.9 },
+        { "at": 3.2, "who": "hero", "do": "buy", "item": "icecream", "target": "snack_stall.counter" },
+        { "at": 3.2, "who": "pip", "do": "idle" },
+        { "at": 4.0, "who": "hero", "do": "idle", "face": "love", "emote": "heart" },
+        { "at": 4.6, "who": "pip", "do": "bump", "target": "hero" },
+        { "at": 4.8, "who": "hero", "do": "surprised" },
+        { "at": 4.8, "who": "icecream", "do": "splat", "target": "hero.head" },
+        { "at": 5.3, "who": "hero", "do": "idle", "face": "surprised", "emote": "!" },
+        { "at": 5.6, "sfx": "wah_wah" },
+        { "at": 6.1, "who": "pip", "do": "laugh" },
+        { "at": 6.7, "who": "hero", "do": "laugh" }
+      ]
+    },
+    {
+      "id": "gust",
+      "note": "A happy stroll across the lawn, until a gust of wind arrives.",
+      "location": "lawn",
+      "timeOfDay": "day",
+      "duration": 3.5,
+      "music": { "mood": "happy", "intensity": 2 },
+      "camera": { "follow": "hero", "zoom": 1 },
+      "beats": [
+        { "at": 0, "who": "hero", "do": "walk", "to": "lawn.center", "dur": 3.2, "face": "happy" },
+        { "at": 0, "who": "pip", "do": "hop_walk", "to": "lawn.center+100", "dur": 3.0, "face": "happy" },
+        { "at": 2.6, "fx": "wind", "dur": 3.0 },
+        { "at": 3.0, "who": "hero", "face": "surprised" }
+      ]
+    },
+    {
+      "id": "balloon_gone",
+      "note": "The wind steals the balloon. Pip is heartbroken.",
+      "location": "lawn",
+      "timeOfDay": "day",
+      "duration": 5,
+      "music": { "mood": "sad", "intensity": 1 },
+      "camera": { "follow": "pip", "zoom": 1.35 },
+      "beats": [
+        { "at": 0, "who": "balloon", "do": "float_away", "to": "sky.over_lawn", "dur": 3.0, "sfx": "pop" },
+        { "at": 0.2, "who": "pip", "do": "jump", "face": "surprised", "emote": "!" },
+        { "at": 1.2, "who": "pip", "do": "look_up" },
+        { "at": 2.0, "who": "pip", "do": "sad", "emote": "tear" },
+        { "at": 2.4, "who": "hero", "do": "idle", "face": "sad" },
+        { "at": 3.0, "who": "balloon", "do": "drift_to", "to": "sky.over_path", "dur": 4.0 },
+        { "at": 3.4, "who": "hero", "do": "look_up" }
+      ]
+    },
+    {
+      "id": "chase",
+      "note": "Determined, Hero and Pip chase the balloon, leaping a bench, to the roller coaster.",
+      "location": "path",
+      "timeOfDay": "day",
+      "duration": 8,
+      "music": { "mood": "chase", "intensity": 3 },
+      "camera": { "follow": "balloon", "zoom": 0.95 },
+      "beats": [
+        { "at": 0, "who": "hero", "do": "point", "target": "balloon", "face": "determined", "emote": "!" },
+        { "at": 0.3, "who": "pip", "do": "bark", "face": "determined" },
+        { "at": 1.0, "camera": { "follow": "hero", "zoom": 1 } },
+        { "at": 1.0, "who": "hero", "do": "run", "to": "path.before_bench" },
+        { "at": 1.1, "who": "pip", "do": "run", "to": "path.before_bench+40" },
+        { "at": 2.3, "who": "hero", "do": "jump_over", "to": "path.after_bench" },
+        { "at": 2.45, "who": "pip", "do": "jump_over", "to": "path.after_bench+50" },
+        { "at": 2.5, "who": "balloon", "do": "drift_to", "to": "coaster.peak_air", "dur": 6.0 },
+        { "at": 3.2, "who": "hero", "do": "run", "to": "coaster.station" },
+        { "at": 3.3, "who": "pip", "do": "run", "to": "coaster.station+70" },
+        { "at": 4.6, "who": "hero", "do": "look_up" },
+        { "at": 4.8, "who": "pip", "do": "bark" },
+        { "at": 5.5, "who": "hero", "do": "point", "target": "coaster.peak_air", "emote": "idea" },
+        { "at": 6.4, "who": "hero", "do": "ride", "target": "cart.seat1" },
+        { "at": 6.6, "who": "pip", "do": "ride", "target": "cart.seat2" },
+        { "at": 7.2, "who": "hero", "do": "idle", "face": "determined" }
+      ]
+    },
+    {
+      "id": "coaster",
+      "note": "The coaster climbs. Hero just misses the balloon, then Pip leaps and catches it on the second hill.",
+      "location": "coaster",
+      "timeOfDay": "day",
+      "duration": 9.6,
+      "music": { "mood": "thrill", "intensity": 3 },
+      "camera": { "follow": "cart", "zoom": 0.82 },
+      "beats": [
+        { "at": 0.3, "who": "cart", "do": "ride", "dur": 9.0 },
+        { "at": 3.2, "who": "hero", "do": "reach_up", "face": "determined" },
+        { "at": 3.55, "who": "balloon", "do": "drift_to", "to": "coaster.hill2_air", "dur": 2.6 },
+        { "at": 3.8, "who": "hero", "do": "idle", "face": "surprised", "emote": "!" },
+        { "at": 4.0, "fx": "shake", "dur": 1.4 },
+        { "at": 4.0, "who": "hero", "do": "wheee" },
+        { "at": 4.1, "who": "pip", "face": "surprised", "emote": "!" },
+        { "at": 5.6, "who": "hero", "do": "point", "target": "balloon", "face": "determined" },
+        { "at": 6.3, "who": "pip", "do": "leap", "to": "coaster.hill2_air-60", "face": "determined" },
+        { "at": 6.8, "who": "hero", "do": "catch", "face": "surprised" },
+        { "at": 6.85, "who": "balloon", "do": "attach", "target": "pip.mouth", "sfx": "ding" },
+        { "at": 6.9, "who": "pip", "do": "held", "target": "hero.arms", "face": "happy" },
+        { "at": 7.0, "fx": "sparkle", "target": "pip" },
+        { "at": 7.3, "who": "hero", "do": "idle", "face": "laugh", "emote": "heart" }
+      ]
+    },
+    {
+      "id": "reunion",
+      "note": "Safe on the ground. A big cheer and a hug.",
+      "location": "coaster",
+      "timeOfDay": "day",
+      "duration": 5,
+      "music": { "mood": "triumphant", "intensity": 2 },
+      "camera": { "follow": "hero", "zoom": 1.15 },
+      "beats": [
+        { "at": 0, "who": "hero", "do": "hop_out", "to": "coaster.exit_ground" },
+        { "at": 0.9, "who": "hero", "do": "cheer" },
+        { "at": 0.9, "fx": "sparkle", "target": "hero" },
+        { "at": 2.2, "who": "pip", "do": "jump", "to": "coaster.exit_ground+90" },
+        { "at": 2.9, "who": "hero", "do": "hug", "target": "pip", "face": "love" },
+        { "at": 3.0, "who": "pip", "do": "hop", "face": "love", "emote": "heart" },
+        { "at": 3.1, "fx": "hearts", "target": "pip" }
+      ]
+    },
+    {
+      "id": "kindness",
+      "note": "Dusk. A little kid is crying with no balloon. Pip gives the balloon away.",
+      "location": "plaza",
+      "timeOfDay": "dusk",
+      "duration": 9,
+      "music": { "mood": "warm", "intensity": 1 },
+      "camera": { "follow": "hero", "zoom": 1.15 },
+      "beats": [
+        { "at": 0, "who": "kid", "do": "cry" },
+        { "at": 0, "who": "hero", "do": "walk", "to": "plaza.center", "face": "happy" },
+        { "at": 0.1, "who": "pip", "do": "walk", "to": "plaza.center+90", "dur": 2.0 },
+        { "at": 2.3, "who": "pip", "do": "idle", "emote": "?" },
+        { "at": 2.8, "who": "hero", "do": "idle", "face": "sad" },
+        { "at": 3.4, "who": "pip", "do": "look_up", "target": "hero", "emote": "?" },
+        { "at": 4.2, "who": "hero", "do": "nod", "face": "happy" },
+        { "at": 5.0, "who": "pip", "do": "walk", "to": "plaza.kid-75", "dur": 0.6 },
+        { "at": 5.7, "who": "pip", "do": "give", "item": "balloon", "target": "kid" },
+        { "at": 6.3, "who": "kid", "do": "cheer", "face": "happy", "emote": "heart" },
+        { "at": 6.4, "fx": "sparkle", "target": "kid" },
+        { "at": 7.0, "who": "pip", "do": "hop", "face": "happy" },
+        { "at": 7.2, "who": "hero", "do": "idle", "face": "love" },
+        { "at": 7.3, "fx": "hearts", "target": "pip" }
+      ]
+    },
+    {
+      "id": "fireworks",
+      "note": "Night. Fireworks over the castle; Pip falls asleep on Hero's lap.",
+      "location": "plaza",
+      "timeOfDay": "night",
+      "duration": 10,
+      "music": { "mood": "lullaby", "intensity": 1 },
+      "camera": { "follow": "hero", "zoom": 1, "lift": 140 },
+      "beats": [
+        { "at": 0, "who": "hero", "do": "walk", "to": "plaza.bench-10" },
+        { "at": 0.3, "who": "pip", "do": "walk", "to": "plaza.bench+70", "dur": 1.6 },
+        { "at": 0.5, "who": "kid", "do": "idle" },
+        { "at": 2.0, "who": "hero", "do": "sit", "to": "plaza.bench" },
+        { "at": 2.4, "fx": "fireworks", "dur": 6 },
+        { "at": 2.6, "who": "kid", "do": "wave", "target": "hero" },
+        { "at": 2.8, "who": "pip", "do": "lap", "target": "hero.lap" },
+        { "at": 3.3, "who": "hero", "do": "look_up", "face": "happy" },
+        { "at": 5.5, "who": "pip", "do": "sleep", "emote": "zzz" },
+        { "at": 7.2, "who": "hero", "do": "sleep", "emote": "zzz" },
+        { "at": 8.0, "fx": "the_end", "text": "The End", "dur": 2 }
+      ]
+    }
+  ]
+}

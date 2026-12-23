@@ -1,0 +1,32 @@
+{
+  "name": "stickman-stories",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Code-driven stickman story videos: story.json in, MP4 with music out.",
+  "scripts": {
+    "validate": "tsx scripts/validate.ts",
+    "music": "tsx music/generate.ts",
+    "render": "tsx scripts/render.ts",
+    "stills": "tsx scripts/render.ts --stills-only",
+    "studio": "tsx music/generate.ts && remotion studio src/index.ts",
+    "generate-story": "tsx scripts/generate-story.ts",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.551",
+    "@remotion/cli": "4.0.551",
+    "@remotion/google-fonts": "4.0.551",
+    "@remotion/renderer": "4.0.551",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "remotion": "4.0.551",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "19.1.0",
+    "tsx": "^4.23.16",
+    "typescript": "5.8.3"
+  }
+}

@@ -1,0 +1,124 @@
+name: Render story
+
+on:
+  push:
+    branches: [main]
+    paths: ['stories/**/story.json']
+  workflow_dispatch:
+    inputs:
+      story:
+        description: 'Path to a story.json in the repo'
+        required: false
+        default: 'stories/pip-runaway-balloon/story.json'
+      story_json:
+        description: 'OR paste a full story JSON here (overrides the path)'
+        required: false
+        default: ''
+      idea:
+        description: 'OR a one-line story idea for an LLM to write (needs an API key secret)'
+        required: false
+        default: ''
+      provider:
+        description: 'LLM provider for "idea"'
+        type: choice
+        options: [groq, gemini, openrouter]
+        default: groq
+      stills_only:
+        description: 'Only render preview stills (fast check)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: render-${{ github.ref }}-${{ github.event.inputs.story || github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Cache Remotion browser
+        uses: actions/cache@v4
+        with:
+          path: node_modules/.remotion
+          key: remotion-browser-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+
+      - name: Pick stories to render
+        id: pick
+        env:
+          IN_STORY: ${{ github.event.inputs.story }}
+          IN_JSON: ${{ github.event.inputs.story_json }}
+          IN_IDEA: ${{ github.event.inputs.idea }}
+          IN_PROVIDER: ${{ github.event.inputs.provider }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -n "${IN_JSON:-}" ]; then
+            mkdir -p stories/adhoc
+            printf '%s' "$IN_JSON" > stories/adhoc/story.json
+            echo "stories=stories/adhoc/story.json" >> "$GITHUB_OUTPUT"
+          elif [ -n "${IN_IDEA:-}" ]; then
+            npx tsx scripts/generate-story.ts --idea "$IN_IDEA" --provider "$IN_PROVIDER" --out stories/generated/story.json
+            echo "stories=stories/generated/story.json" >> "$GITHUB_OUTPUT"
+          elif [ "$GITHUB_EVENT_NAME" = "push" ]; then
+            changed=$(git diff --name-only HEAD~1 HEAD -- 'stories/**/story.json' 2>/dev/null || true)
+            [ -z "$changed" ] && changed=$(ls stories/*/story.json)
+            echo "stories=$(echo $changed | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
+          else
+            echo "stories=${IN_STORY}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Validate
+        env:
+          STORIES: ${{ steps.pick.outputs.stories }}
+        run: npx tsx scripts/validate.ts $STORIES
+
+      - name: Render
+        env:
+          STORIES: ${{ steps.pick.outputs.stories }}
+          STILLS_ONLY: ${{ github.event.inputs.stills_only }}
+        run: |
+          set -euo pipefail
+          for f in $STORIES; do
+            case "$f" in stories/*/story.json) ;; *) echo "skipping unexpected path: $f"; continue ;; esac
+            slug=$(basename "$(dirname "$f")")
+            extra=""
+            [ "${STILLS_ONLY:-false}" = "true" ] && extra="--stills-only"
+            start=$(date +%s)
+            npx tsx scripts/render.ts --story "$f" --out "out/$slug.mp4" $extra
+            secs=$(( $(date +%s) - start ))
+            title=$(node -e "console.log(require('./$f').title)")
+            dur=$(node -e "const s=require('./$f');console.log(s.scenes.reduce((a,b)=>a+b.duration,0).toFixed(1))")
+            echo "### 🎬 $title" >> "$GITHUB_STEP_SUMMARY"
+            echo "- story: \`$f\` — ${dur}s video, rendered in ${secs}s" >> "$GITHUB_STEP_SUMMARY"
+            echo "- download the **video** artifact below (MP4 + preview stills)" >> "$GITHUB_STEP_SUMMARY"
+            cp "$f" "out/$slug.story.json"
+          done
+
+      - name: Upload video
+        uses: actions/upload-artifact@v4
+        with:
+          name: video
+          path: |
+            out/*.mp4
+            out/*-stills/*.png
+            out/*.story.json
+          if-no-files-found: error
+          retention-days: 30
