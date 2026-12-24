@@ -1,0 +1,30 @@
+{
+  "id": "S10",
+  "kind": "short",
+  "story": "stories/short-unicorn-puppy",
+  "title": "Unicorn Puppy 🦄🍦",
+  "descriptionLead": [
+    "Splat! A cone lands horn-up on Pip, and off he runs!",
+    "Watch the full beach story on the channel."
+  ],
+  "tags": [
+    "unicorn puppy",
+    "ice cream short",
+    "funny puppy short",
+    "beach short"
+  ],
+  "hashtags": [
+    "#shorts",
+    "#kidscartoon",
+    "#icecream",
+    "#puppy"
+  ],
+  "relatedVideo": "L10",
+  "playlists": [
+    "shorts",
+    "funny-fails"
+  ],
+  "thumbnail": {
+    "at": 0.3
+  }
+}

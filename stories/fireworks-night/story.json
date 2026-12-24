@@ -1,0 +1,171 @@
+{
+  "title": "Fireworks Night",
+  "logline": "The fireworks are too loud for Pip, and Dot helps her friend feel safe.",
+  "world": "park",
+  "fps": 30,
+  "cast": {
+    "bo": { "kind": "stickman", "start": "coaster.station-520", "facing": "right", "face": "happy", "outfit": { "hat": "cap", "hatColor": "#3a86ff" } },
+    "dot": { "kind": "kid", "start": "coaster.station-380", "facing": "right", "face": "happy" },
+    "pip": { "kind": "puppy", "start": "coaster.station-260", "facing": "right", "face": "happy" }
+  },
+  "scenes": [
+    {
+      "id": "arrival",
+      "note": "Night at the park. The coaster lights twinkle as the three friends stroll past.",
+      "location": "coaster",
+      "timeOfDay": "night",
+      "duration": 9,
+      "music": { "mood": "warm", "intensity": 1 },
+      "camera": { "follow": "dot", "zoom": 1.0 },
+      "beats": [
+        { "at": 0, "fx": "title", "dur": 3.6 },
+        { "at": 0, "who": "bo", "do": "walk", "to": "coaster.exit_ground-160", "dur": 6.5 },
+        { "at": 0, "who": "dot", "do": "hop_walk", "to": "coaster.exit_ground", "dur": 6.5 },
+        { "at": 0.2, "who": "pip", "do": "hop_walk", "to": "coaster.exit_ground+140", "dur": 6.3 },
+        { "at": 6.8, "who": "dot", "do": "point", "target": "coaster.peak_air", "emote": "sparkle" },
+        { "at": 7.2, "who": "pip", "do": "look_up", "emote": "heart" }
+      ]
+    },
+    {
+      "id": "fountain_show",
+      "note": "At the fountain, Bo puts on a pretend firework show: a silly dance with jazz hands. Dot and Pip giggle.",
+      "location": "plaza",
+      "timeOfDay": "night",
+      "duration": 11,
+      "music": { "mood": "playful", "intensity": 2 },
+      "camera": { "follow": "bo", "zoom": 1.2 },
+      "beats": [
+        { "at": 0, "who": "bo", "do": "walk", "to": "plaza.center", "dur": 4 },
+        { "at": 0, "who": "dot", "do": "hop_walk", "to": "plaza.center-260", "dur": 4 },
+        { "at": 0.2, "who": "pip", "do": "hop_walk", "to": "plaza.center-150", "dur": 3.8 },
+        { "at": 4.4, "who": "bo", "do": "dance", "face": "laugh", "emote": "note" },
+        { "at": 5.4, "who": "dot", "do": "laugh" },
+        { "at": 5.8, "who": "pip", "do": "hop", "face": "laugh" },
+        { "at": 7.4, "who": "bo", "do": "strike_pose", "face": "determined" },
+        { "at": 7.6, "fx": "sparkle", "target": "bo" },
+        { "at": 8.6, "who": "dot", "do": "cheer", "face": "laugh" },
+        { "at": 9.2, "who": "pip", "do": "bark", "emote": "heart" }
+      ]
+    },
+    {
+      "id": "boom",
+      "note": "BOOM! The real fireworks start. Pip's ears shoot up, and he bolts away into the dark.",
+      "location": "plaza",
+      "timeOfDay": "night",
+      "duration": 8,
+      "music": { "mood": "thrill", "intensity": 2 },
+      "camera": { "follow": "pip", "zoom": 1.3 },
+      "beats": [
+        { "at": 0.5, "fx": "fireworks", "dur": 3 },
+        { "at": 0.5, "sfx": "firework" },
+        { "at": 0.6, "fx": "shake", "dur": 0.8 },
+        { "at": 0.7, "who": "pip", "do": "jump", "face": "scared", "emote": "!" },
+        { "at": 0.9, "who": "dot", "do": "surprised", "emote": "!" },
+        { "at": 1.1, "who": "bo", "do": "surprised" },
+        { "at": 1.8, "who": "pip", "do": "run", "to": "coaster.exit_ground", "dur": 4, "face": "scared" },
+        { "at": 2.4, "sfx": "firework" },
+        { "at": 3.0, "who": "dot", "do": "run", "to": "plaza.center-700", "dur": 4, "face": "scared" },
+        { "at": 3.4, "who": "bo", "do": "run", "to": "plaza.center-560", "dur": 4, "face": "surprised" }
+      ]
+    },
+    {
+      "id": "chase",
+      "note": "A night chase past the glowing coaster. Pip races along the path and dives into hiding under the bench.",
+      "location": "path",
+      "timeOfDay": "night",
+      "duration": 12,
+      "music": { "mood": "chase", "intensity": 3 },
+      "camera": { "follow": "pip", "zoom": 1.0 },
+      "beats": [
+        { "at": 0, "who": "pip", "do": "run", "to": "path.after_bench+60", "dur": 5.6, "face": "scared" },
+        { "at": 0.3, "who": "dot", "do": "run", "to": "path.after_bench+700", "dur": 7.5, "face": "determined" },
+        { "at": 0.6, "who": "bo", "do": "run", "to": "path.after_bench+900", "dur": 8, "face": "surprised" },
+        { "at": 2.0, "fx": "fireworks", "dur": 2 },
+        { "at": 2.0, "sfx": "firework" },
+        { "at": 5.8, "who": "pip", "do": "walk", "to": "path.bench", "dur": 0.8, "face": "scared" },
+        { "at": 6.8, "who": "pip", "do": "sit", "face": "scared", "emote": "tear" },
+        { "at": 9.0, "who": "pip", "do": "sad" }
+      ]
+    },
+    {
+      "id": "found",
+      "note": "Dot searches in the dark... there's a little tail poking out. She kneels down slowly with open arms.",
+      "location": "path",
+      "timeOfDay": "night",
+      "duration": 10,
+      "music": { "mood": "sad", "intensity": 1 },
+      "camera": { "follow": "dot", "zoom": 1.4 },
+      "beats": [
+        { "at": 0, "who": "dot", "do": "look_around", "face": "sad" },
+        { "at": 0.4, "who": "bo", "do": "look_around", "face": "sad" },
+        { "at": 2.2, "who": "dot", "do": "idle", "face": "surprised", "emote": "!" },
+        { "at": 2.8, "who": "dot", "do": "walk", "to": "path.bench+110", "dur": 1.8, "face": "love" },
+        { "at": 4.8, "who": "dot", "do": "crouch", "face": "love" },
+        { "at": 6.0, "who": "pip", "do": "look_up", "face": "sad", "emote": "tear" },
+        { "at": 7.2, "who": "dot", "do": "hug", "target": "pip", "face": "love" },
+        { "at": 7.6, "who": "bo", "do": "walk", "to": "path.bench+300", "dur": 2, "face": "happy" }
+      ]
+    },
+    {
+      "id": "comfort",
+      "note": "Dot sits on the bench and Pip curls on her lap. Another boom... but this time Dot is right there.",
+      "location": "path",
+      "timeOfDay": "night",
+      "duration": 11,
+      "music": { "mood": "warm", "intensity": 1 },
+      "camera": { "follow": "dot", "zoom": 1.5, "lift": 60 },
+      "beats": [
+        { "at": 0, "who": "dot", "do": "sit", "to": "path.bench" },
+        { "at": 1.0, "who": "pip", "do": "lap", "target": "dot.lap" },
+        { "at": 1.8, "fx": "hearts", "target": "pip" },
+        { "at": 2.2, "who": "pip", "face": "happy" },
+        { "at": 4.2, "sfx": "firework" },
+        { "at": 4.2, "fx": "fireworks", "dur": 2 },
+        { "at": 4.4, "who": "pip", "face": "scared", "emote": "!" },
+        { "at": 5.4, "who": "dot", "face": "love", "emote": "heart" },
+        { "at": 6.4, "who": "pip", "face": "happy", "emote": "heart" },
+        { "at": 7.0, "who": "bo", "do": "crouch", "face": "happy" },
+        { "at": 8.6, "who": "pip", "do": "laugh" }
+      ]
+    },
+    {
+      "id": "the_show",
+      "note": "Together, they watch the sky light up. Bo cheers, Pip barks along, and the booms become happy sparkles.",
+      "location": "path",
+      "timeOfDay": "night",
+      "duration": 16,
+      "music": { "mood": "triumphant", "intensity": 2 },
+      "camera": { "follow": "dot", "zoom": 1.1, "lift": 200 },
+      "beats": [
+        { "at": 0.4, "fx": "fireworks", "dur": 12 },
+        { "at": 0.4, "sfx": "firework" },
+        { "at": 0.8, "who": "dot", "do": "look_up", "face": "happy" },
+        { "at": 1.0, "who": "bo", "do": "look_up", "face": "happy" },
+        { "at": 1.4, "who": "pip", "do": "look_up", "face": "happy" },
+        { "at": 3.6, "sfx": "firework" },
+        { "at": 4.4, "who": "bo", "do": "cheer", "face": "laugh" },
+        { "at": 6.0, "who": "pip", "do": "bark", "emote": "heart" },
+        { "at": 7.2, "sfx": "firework" },
+        { "at": 7.8, "who": "dot", "face": "laugh", "emote": "sparkle" },
+        { "at": 10.0, "fx": "hearts", "target": "dot" },
+        { "at": 11.0, "who": "bo", "do": "laugh" },
+        { "at": 13.0, "who": "pip", "face": "love", "emote": "heart" }
+      ]
+    },
+    {
+      "id": "goodnight",
+      "note": "The last sparkles fade. Pip falls asleep on Dot's lap, and Dot yawns too. Bo smiles.",
+      "location": "path",
+      "timeOfDay": "night",
+      "duration": 11,
+      "music": { "mood": "lullaby", "intensity": 1 },
+      "camera": { "follow": "dot", "zoom": 1.4, "lift": 60 },
+      "beats": [
+        { "at": 0.6, "who": "pip", "do": "sleep", "emote": "zzz", "sfx": "snore" },
+        { "at": 3.0, "who": "dot", "do": "sleep", "emote": "zzz" },
+        { "at": 4.4, "who": "bo", "do": "idle", "face": "love", "emote": "heart" },
+        { "at": 7.6, "fx": "the_end", "dur": 3.2 }
+      ]
+    }
+  ]
+}

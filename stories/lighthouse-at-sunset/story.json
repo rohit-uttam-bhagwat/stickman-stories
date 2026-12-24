@@ -1,0 +1,189 @@
+{
+  "title": "The Lighthouse at Sunset",
+  "logline": "Pip gets lost at dusk, and Dot flies her kite high as a beacon to guide him home.",
+  "world": "beach",
+  "fps": 30,
+  "cast": {
+    "bo": { "kind": "stickman", "start": "boardwalk.center-120", "facing": "right", "face": "happy", "outfit": { "hat": "cap", "hatColor": "#3a86ff" } },
+    "dot": { "kind": "kid", "start": "boardwalk.center", "facing": "right", "face": "happy" },
+    "pip": { "kind": "puppy", "start": "boardwalk.center+130", "facing": "right", "face": "happy" },
+    "kite": { "kind": "kite", "start": "kite_stall.rack", "color": "#ff595e" }
+  },
+  "scenes": [
+    {
+      "id": "arrival",
+      "note": "A golden afternoon at Sunny Bay. Bo buys Dot a bright red kite.",
+      "location": "kite_stall",
+      "timeOfDay": "day",
+      "duration": 10,
+      "music": { "mood": "happy", "intensity": 2 },
+      "camera": { "follow": "dot", "zoom": 1.1 },
+      "beats": [
+        { "at": 0, "fx": "title", "dur": 3.6 },
+        { "at": 0, "who": "bo", "do": "walk", "to": "kite_stall.front", "dur": 4 },
+        { "at": 0.2, "who": "dot", "do": "hop_walk", "to": "kite_stall.front+150", "dur": 3.8 },
+        { "at": 0.4, "who": "pip", "do": "hop_walk", "to": "kite_stall.front+270", "dur": 3.6 },
+        { "at": 4.4, "who": "bo", "do": "buy", "item": "kite", "target": "kite_stall.rack" },
+        { "at": 5.6, "who": "bo", "do": "give", "item": "kite", "target": "dot" },
+        { "at": 6.6, "who": "dot", "do": "cheer", "face": "laugh", "emote": "heart" },
+        { "at": 7.4, "who": "pip", "do": "bark", "emote": "heart" },
+        { "at": 8.2, "who": "dot", "do": "run", "to": "sand.center-300", "dur": 1.8 }
+      ]
+    },
+    {
+      "id": "tail_chase",
+      "note": "Dot flies the kite while Pip chases his own tail round and round... and wanders off without anyone noticing.",
+      "location": "sand",
+      "timeOfDay": "day",
+      "duration": 12,
+      "music": { "mood": "playful", "intensity": 2 },
+      "camera": { "follow": "pip", "zoom": 1.25 },
+      "beats": [
+        { "at": 0, "fx": "wind", "dur": 4 },
+        { "at": 0, "who": "dot", "do": "run", "to": "sand.center", "dur": 2.6, "face": "laugh" },
+        { "at": 0, "who": "pip", "do": "run", "to": "sand.center-140", "dur": 2.4 },
+        { "at": 0.4, "who": "bo", "do": "walk", "to": "sand.castle", "dur": 3 },
+        { "at": 2.8, "who": "pip", "do": "jump", "face": "laugh" },
+        { "at": 3.4, "who": "pip", "do": "run", "to": "sand.center-320", "dur": 0.9, "face": "laugh" },
+        { "at": 4.4, "who": "pip", "do": "run", "to": "sand.center-180", "dur": 0.9, "face": "laugh" },
+        { "at": 5.4, "who": "pip", "do": "run", "to": "sand.center-400", "dur": 0.9, "face": "laugh", "sfx": "giggle" },
+        { "at": 6.2, "who": "dot", "do": "look_up", "face": "happy", "emote": "note" },
+        { "at": 6.6, "who": "pip", "do": "run", "to": "kite_stall.front-100", "dur": 4.6, "face": "laugh" },
+        { "at": 7.0, "who": "bo", "do": "sit", "to": "sand.castle", "face": "happy" }
+      ]
+    },
+    {
+      "id": "missing",
+      "note": "The sun sinks low. Dot turns around: where's Pip? Bo looks everywhere. Dot's eyes fill with tears.",
+      "location": "sand",
+      "timeOfDay": "dusk",
+      "duration": 12,
+      "music": { "mood": "sad", "intensity": 1 },
+      "camera": { "follow": "dot", "zoom": 1.3 },
+      "beats": [
+        { "at": 0, "who": "dot", "do": "idle", "face": "happy" },
+        { "at": 1.2, "who": "dot", "do": "look_around", "face": "surprised", "emote": "?" },
+        { "at": 2.4, "who": "bo", "do": "hop_out", "to": "sand.castle+120" },
+        { "at": 3.2, "who": "bo", "do": "look_around", "face": "sad" },
+        { "at": 4.6, "who": "bo", "do": "run", "to": "sand.center-420", "dur": 1.6 },
+        { "at": 6.4, "who": "bo", "do": "look_around", "face": "sad" },
+        { "at": 7.0, "who": "dot", "do": "cry", "emote": "tear" },
+        { "at": 8.6, "who": "bo", "do": "walk", "to": "sand.center-120", "dur": 1.6, "face": "sad" },
+        { "at": 10.2, "who": "bo", "do": "hug", "target": "dot", "face": "sad" }
+      ]
+    },
+    {
+      "id": "alone",
+      "note": "Far away by the empty boardwalk, Pip stops. Nothing looks familiar. He barks... no answer.",
+      "location": "boardwalk",
+      "timeOfDay": "dusk",
+      "duration": 11,
+      "music": { "mood": "sad", "intensity": 1 },
+      "camera": { "follow": "pip", "zoom": 1.5 },
+      "beats": [
+        { "at": 0, "who": "pip", "do": "walk", "to": "boardwalk.center+60", "dur": 2.4, "face": "neutral" },
+        { "at": 2.6, "who": "pip", "do": "look_up", "face": "surprised", "emote": "?" },
+        { "at": 3.8, "who": "pip", "do": "bark", "face": "sad" },
+        { "at": 4.8, "who": "pip", "do": "bark", "face": "sad" },
+        { "at": 6.0, "who": "pip", "do": "sad", "emote": "tear" },
+        { "at": 8.0, "who": "pip", "do": "sit", "face": "sad" }
+      ]
+    },
+    {
+      "id": "idea",
+      "note": "Dot wipes her tears. She looks at the kite in her hand, then at the tall pier. An idea!",
+      "location": "sand",
+      "timeOfDay": "dusk",
+      "duration": 8,
+      "music": { "mood": "determined", "intensity": 2 },
+      "camera": { "follow": "dot", "zoom": 1.3 },
+      "beats": [
+        { "at": 0, "who": "dot", "do": "idle", "face": "sad" },
+        { "at": 1.0, "who": "dot", "do": "look_up", "face": "determined" },
+        { "at": 2.0, "who": "dot", "do": "idle", "face": "determined", "emote": "idea" },
+        { "at": 3.0, "who": "dot", "do": "point", "target": "pier.end", "face": "determined" },
+        { "at": 3.8, "who": "bo", "do": "nod", "face": "determined" },
+        { "at": 5.0, "who": "dot", "do": "run", "to": "pier.start", "dur": 3, "face": "determined" },
+        { "at": 5.3, "who": "bo", "do": "run", "to": "pier.start-200", "dur": 2.8 }
+      ]
+    },
+    {
+      "id": "beacon",
+      "note": "Dot races to the very end of the pier and holds the kite up as high as she can. It glows red against the sunset.",
+      "location": "pier",
+      "timeOfDay": "dusk",
+      "duration": 12,
+      "music": { "mood": "thrill", "intensity": 2 },
+      "camera": { "follow": "dot", "zoom": 1.0, "lift": 160 },
+      "beats": [
+        { "at": 0, "who": "dot", "do": "run", "to": "pier.end-60", "dur": 5.4, "face": "determined" },
+        { "at": 0.3, "who": "bo", "do": "run", "to": "pier.end-280", "dur": 5.6 },
+        { "at": 5.6, "fx": "wind", "dur": 5 },
+        { "at": 5.8, "who": "dot", "do": "reach_up", "face": "determined" },
+        { "at": 6.4, "fx": "sparkle", "target": "kite" },
+        { "at": 7.4, "who": "dot", "do": "jump", "face": "determined" },
+        { "at": 8.2, "who": "dot", "do": "reach_up", "face": "determined" },
+        { "at": 8.6, "fx": "sparkle", "target": "kite" },
+        { "at": 9.4, "who": "bo", "do": "look_around", "face": "sad" }
+      ]
+    },
+    {
+      "id": "run_home",
+      "note": "Far away, Pip looks up. A red kite in the sunset! He races across the whole beach and down the long pier.",
+      "location": "sand",
+      "timeOfDay": "dusk",
+      "duration": 14,
+      "music": { "mood": "chase", "intensity": 3 },
+      "camera": { "follow": "pip", "zoom": 0.9 },
+      "beats": [
+        { "at": 0, "who": "pip", "do": "look_up", "face": "surprised", "emote": "!" },
+        { "at": 1.0, "who": "pip", "do": "bark", "face": "determined" },
+        { "at": 1.8, "who": "pip", "do": "run", "to": "sand.center", "dur": 3.6, "face": "determined" },
+        { "at": 5.4, "who": "pip", "do": "jump_over", "to": "dunes.bench+160" },
+        { "at": 6.2, "who": "pip", "do": "run", "to": "pier.start", "dur": 2.6, "face": "determined" },
+        { "at": 8.8, "who": "pip", "do": "run", "to": "pier.end-200", "dur": 3.4, "face": "happy" },
+        { "at": 11.2, "who": "dot", "do": "idle", "face": "surprised", "emote": "!" },
+        { "at": 11.6, "who": "bo", "do": "cheer", "face": "laugh" }
+      ]
+    },
+    {
+      "id": "reunion",
+      "note": "Pip leaps into Dot's arms. Bo wraps them both in a big hug under the lighthouse.",
+      "location": "pier",
+      "timeOfDay": "dusk",
+      "duration": 12,
+      "music": { "mood": "warm", "intensity": 2 },
+      "camera": { "follow": "dot", "zoom": 1.45 },
+      "beats": [
+        { "at": 0, "who": "dot", "do": "crouch", "face": "love" },
+        { "at": 0.6, "who": "pip", "do": "held", "target": "dot.arms", "face": "love" },
+        { "at": 0.9, "fx": "hearts", "target": "dot" },
+        { "at": 1.4, "who": "dot", "do": "laugh", "emote": "heart" },
+        { "at": 2.6, "who": "bo", "do": "walk", "to": "pier.end-140", "dur": 1.4 },
+        { "at": 4.2, "who": "bo", "do": "hug", "target": "dot", "face": "love" },
+        { "at": 4.6, "fx": "hearts", "target": "bo" },
+        { "at": 6.0, "who": "pip", "do": "laugh" },
+        { "at": 7.4, "who": "dot", "face": "laugh", "emote": "sparkle" },
+        { "at": 9.0, "who": "bo", "do": "laugh", "emote": "heart" }
+      ]
+    },
+    {
+      "id": "goodnight",
+      "note": "Night falls. On the pier bench, Pip snuggles on Dot's lap as the stars come out.",
+      "location": "pier",
+      "timeOfDay": "night",
+      "duration": 10,
+      "music": { "mood": "lullaby", "intensity": 1 },
+      "camera": { "follow": "dot", "zoom": 1.25, "lift": 80 },
+      "beats": [
+        { "at": 0, "who": "dot", "do": "walk", "to": "pier.bench", "dur": 2.8 },
+        { "at": 0.2, "who": "bo", "do": "walk", "to": "pier.bench-160", "dur": 2.8 },
+        { "at": 3.0, "who": "dot", "do": "sit", "to": "pier.bench" },
+        { "at": 3.6, "who": "pip", "do": "lap", "target": "dot.lap" },
+        { "at": 4.6, "who": "pip", "do": "sleep", "emote": "zzz" },
+        { "at": 5.4, "who": "bo", "do": "idle", "face": "love", "emote": "heart" },
+        { "at": 7.0, "fx": "the_end", "dur": 2.8 }
+      ]
+    }
+  ]
+}

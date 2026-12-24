@@ -1,0 +1,30 @@
+{
+  "id": "S09",
+  "kind": "short",
+  "story": "stories/short-secret-super-helper",
+  "title": "Secret Super Helper 🦸",
+  "descriptionLead": [
+    "Super Dot makes a wish… and someone in a cape makes it come true!",
+    "Watch the full Sunny Bay adventure on the channel."
+  ],
+  "tags": [
+    "kid superhero",
+    "secret helper",
+    "cape cartoon",
+    "superhero short"
+  ],
+  "hashtags": [
+    "#shorts",
+    "#kidscartoon",
+    "#superhero",
+    "#beach"
+  ],
+  "relatedVideo": "L09",
+  "playlists": [
+    "shorts",
+    "super-dot"
+  ],
+  "thumbnail": {
+    "at": 0.3
+  }
+}

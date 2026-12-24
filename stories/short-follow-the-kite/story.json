@@ -1,0 +1,35 @@
+{
+  "title": "Follow the Kite",
+  "logline": "Short. Tiny Pip alone on the dunes at sunset. A red kite appears in the sky, he runs toward it and into Dot's arms.",
+  "world": "beach",
+  "format": "vertical",
+  "fps": 30,
+  "cast": {
+    "pip": { "kind": "puppy", "start": "dunes.bench+160", "facing": "left", "face": "sad" },
+    "dot": { "kind": "kid", "start": "pier.start+200", "facing": "left", "face": "sad" },
+    "kite": { "kind": "kite", "start": "sky.over_sea", "color": "#ff595e" }
+  },
+  "scenes": [
+    {
+      "id": "follow",
+      "note": "Pip alone, sad. He looks up and a red kite glows in the sunset. He runs to it, and Dot is waiting with open arms. Hearts.",
+      "location": "dunes",
+      "timeOfDay": "dusk",
+      "duration": 11,
+      "music": { "mood": "warm", "intensity": 2 },
+      "camera": { "follow": "pip", "zoom": 1.25, "lift": 140 },
+      "beats": [
+        { "at": 0, "who": "pip", "do": "sad", "emote": "tear" },
+        { "at": 0.4, "who": "kite", "do": "drift_to", "to": "sky.low_dunes+300", "dur": 2.6 },
+        { "at": 2.4, "who": "pip", "do": "look_up", "face": "surprised", "emote": "!" },
+        { "at": 3.2, "who": "pip", "do": "bark", "face": "happy" },
+        { "at": 3.8, "who": "pip", "do": "run", "to": "pier.start+80", "dur": 2.6, "face": "happy" },
+        { "at": 5.6, "who": "dot", "do": "crouch", "face": "love" },
+        { "at": 6.6, "who": "pip", "do": "held", "target": "dot.arms", "face": "love" },
+        { "at": 6.9, "fx": "hearts", "target": "dot" },
+        { "at": 7.4, "who": "dot", "do": "hug", "target": "pip", "face": "love" },
+        { "at": 8.6, "who": "pip", "face": "happy", "emote": "heart" }
+      ]
+    }
+  ]
+}

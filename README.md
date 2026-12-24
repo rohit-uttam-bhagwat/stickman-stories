@@ -6,7 +6,8 @@ with music and sound effects comes out. No video AI model is involved.
 ```
 story.json ──► validate ──► music (synthesized from the story) ──► Remotion render ──► MP4
    ▲
-   └── written by Claude, by a free LLM (scripts/generate-story.ts), or by hand
+   └── written by Claude, by any LLM chat (prompts/llm-story-prompt.md), by a free LLM API
+       (scripts/generate-story.ts), or by hand
 ```
 
 ## Render on GitHub (no local setup)
@@ -46,9 +47,35 @@ camera and timed **beats**:
 
 - `npx tsx scripts/vocab.ts` prints every allowed action, location, anchor, face, emote, effect, sound and mood.
 - `prompts/story.md` has the storytelling guidelines, used by the LLM generator. They're also useful for people.
+- `prompts/llm-story-prompt.md` is a ready-to-paste prompt for **any** LLM chat. See below.
 - Complete examples: `stories/pip-runaway-balloon/story.json` (park, 72 s) and `stories/pip-and-the-kite/story.json` (beach, 43 s).
 - Set `"world"` at the top of a story (default `park`). People can wear outfits:
-  `"outfit": { "hat": "sunhat", "cape": "#e63946", "mask": "#1d3557", "emblem": "star" }`.
+  `"outfit": { "hat": "sunhat", "cape": "#3fa7d6", "mask": "#ffd166", "emblem": "star" }`.
+
+## Write a story with any LLM (copy-paste template)
+
+[`prompts/llm-story-prompt.md`](prompts/llm-story-prompt.md) is one self-contained prompt that works in ChatGPT, Gemini, Claude, Llama and similar chats. It contains:
+
+- a **REQUEST** block to fill in: idea, long or Short, world, cast, must-haves, linked long video, and whether to write the manifest entry
+- the channel bible: Pip, Dot / Super Dot and Bo, plus the originality and made-for-kids rules
+- the storytelling guide, the Shorts rules, and the engine rules and pitfalls
+- the JSON schema and the **full vocabulary** for every world: locations, anchors, actions per kind, faces, emotes, fx, sfx and moods
+- a complete long example, a Short example and two manifest examples
+- a self-check list and a strict output format
+
+How to use it:
+
+1. Copy the prompt below its line into an LLM chat and fill in REQUEST.
+2. Save the first JSON block it returns as `stories/<slug>/story.json`.
+3. Run `npm run validate -- stories/<slug>/story.json`. If it fails, paste the errors back to the LLM and ask for the full corrected JSON.
+4. Optionally save the second JSON block as `channel/videos/<ID>.json`, then run `npx tsx scripts/channel-build.ts --check`.
+5. Push the story to render it on GitHub, or run `npm run stills` / `npm run render` locally.
+
+The vocabulary part is generated from the catalog, so **regenerate the prompt after adding a world, prop or character**:
+
+```bash
+npm run llm-prompt
+```
 
 ## YouTube channel packages
 
@@ -106,7 +133,8 @@ Use original designs only: no copyrighted characters, places or look-alikes.
 | `src/engine/layout.ts` | Screen constants and `makeTrack` for ride paths |
 | `src/components/*` | Shared drawing: character figures, prop figures, effects |
 | `music/` | Soundtrack: a recurring melody rearranged per mood, plus synthesized sound effects |
-| `scripts/` | `validate`, `render`, `vocab`, `generate-story` |
+| `scripts/` | `validate`, `render`, `vocab`, `generate-story`, `llm-prompt`, `channel-build`, `channel-gallery` |
+| `prompts/` | `story.md` (storytelling guide) and `llm-story-prompt.md` (generated copy-paste LLM template) |
 | `.github/workflows/render.yml` | The render pipeline |
 
 ## Notes

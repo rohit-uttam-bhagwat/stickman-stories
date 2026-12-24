@@ -1,0 +1,40 @@
+{
+  "title": "Unicorn Puppy",
+  "logline": "Short. SPLAT: a cone lands horn-up on Pip's head. He runs blind down the pier, Bo dives and catches him, and the cone flips onto Bo.",
+  "world": "beach",
+  "format": "vertical",
+  "fps": 30,
+  "cast": {
+    "dot": { "kind": "kid", "start": "pier.start+60", "facing": "right", "face": "happy" },
+    "pip": { "kind": "puppy", "start": "pier.start+180", "facing": "right", "face": "happy" },
+    "bo": { "kind": "stickman", "start": "pier.start-120", "facing": "right", "face": "happy", "outfit": { "hat": "none" } },
+    "cone": { "kind": "icecream", "start": "dot.handF" }
+  },
+  "scenes": [
+    {
+      "id": "unicorn",
+      "note": "Splat! A unicorn puppy. Pip zig-zags blind, then runs for the end of the pier. Bo dives and catches him, and the cone flips onto Bo's head.",
+      "location": "pier",
+      "timeOfDay": "day",
+      "duration": 10,
+      "music": { "mood": "chase", "intensity": 3 },
+      "camera": { "follow": "pip", "zoom": 1.15 },
+      "beats": [
+        { "at": 0, "who": "cone", "do": "splat", "target": "pip.head", "sfx": "splat" },
+        { "at": 0.1, "who": "dot", "do": "surprised", "emote": "!" },
+        { "at": 0.5, "who": "pip", "do": "idle", "face": "surprised", "emote": "?" },
+        { "at": 1.0, "who": "pip", "do": "run", "to": "pier.start+420", "dur": 0.9, "face": "surprised" },
+        { "at": 2.0, "who": "pip", "do": "run", "to": "pier.start+260", "dur": 0.8, "face": "surprised" },
+        { "at": 2.9, "who": "pip", "do": "run", "to": "pier.end-30", "dur": 3.4, "face": "scared" },
+        { "at": 3.1, "who": "bo", "do": "run", "to": "pier.end-150", "dur": 3.0, "face": "determined" },
+        { "at": 4.6, "fx": "shake", "dur": 1.2 },
+        { "at": 6.1, "who": "bo", "do": "catch", "face": "determined" },
+        { "at": 6.4, "who": "pip", "do": "held", "target": "bo.arms", "face": "surprised" },
+        { "at": 7.2, "who": "cone", "do": "splat", "target": "bo.head", "sfx": "splat" },
+        { "at": 7.7, "who": "bo", "do": "idle", "face": "surprised", "emote": "!" },
+        { "at": 8.2, "who": "pip", "face": "laugh" },
+        { "at": 8.6, "sfx": "wah_wah" }
+      ]
+    }
+  ]
+}

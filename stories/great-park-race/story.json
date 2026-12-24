@@ -1,0 +1,167 @@
+{
+  "title": "The Great Park Race",
+  "logline": "Bo races Pip across the park, and Pip discovers a speedy shortcut.",
+  "world": "park",
+  "fps": 30,
+  "cast": {
+    "bo": { "kind": "stickman", "start": "gate.inside", "facing": "right", "face": "determined", "outfit": { "hat": "cap", "hatColor": "#e63946" } },
+    "pip": { "kind": "puppy", "start": "gate.inside+120", "facing": "right", "face": "happy" },
+    "dot": { "kind": "kid", "start": "gate.inside+420", "facing": "left", "face": "happy", "outfit": { "hat": "cap", "hatColor": "#2a9d8f" } },
+    "cart": { "kind": "cart", "start": "coaster.cart" }
+  },
+  "scenes": [
+    {
+      "id": "start_line",
+      "note": "Race day! Bo stretches and poses like a champion. Pip wags. Dot waves her arm: GO!",
+      "location": "gate",
+      "timeOfDay": "day",
+      "duration": 10,
+      "music": { "mood": "playful", "intensity": 2 },
+      "camera": { "follow": "bo", "zoom": 1.25 },
+      "beats": [
+        { "at": 0, "fx": "title", "dur": 3.6 },
+        { "at": 0.6, "who": "bo", "do": "jump", "face": "determined" },
+        { "at": 1.6, "who": "bo", "do": "strike_pose", "face": "determined", "emote": "sparkle" },
+        { "at": 2.6, "who": "pip", "do": "hop", "face": "happy" },
+        { "at": 4.0, "who": "dot", "do": "reach_up", "face": "determined" },
+        { "at": 5.0, "who": "bo", "do": "crouch", "face": "determined" },
+        { "at": 6.4, "who": "dot", "do": "wave", "face": "laugh", "sfx": "ding" },
+        { "at": 6.8, "who": "bo", "do": "run", "to": "balloon_stall.front", "dur": 3, "face": "determined", "sfx": "whoosh" },
+        { "at": 7.4, "who": "pip", "do": "look_up", "emote": "?" }
+      ]
+    },
+    {
+      "id": "sniff",
+      "note": "Bo is off like a rocket. Pip? Pip stops to sniff a flower, then trots along happily.",
+      "location": "balloon_stall",
+      "timeOfDay": "day",
+      "duration": 9,
+      "music": { "mood": "playful", "intensity": 2 },
+      "camera": { "follow": "pip", "zoom": 1.3 },
+      "beats": [
+        { "at": 0, "who": "pip", "do": "walk", "to": "gate.inside+320", "dur": 2 },
+        { "at": 0, "who": "bo", "do": "run", "to": "lawn.center+150", "dur": 5, "face": "determined" },
+        { "at": 0.4, "who": "dot", "do": "run", "to": "lawn.center-260", "dur": 6 },
+        { "at": 2.2, "who": "pip", "do": "sit", "face": "love", "emote": "heart" },
+        { "at": 3.6, "who": "pip", "do": "laugh" },
+        { "at": 5.0, "who": "pip", "do": "hop_walk", "to": "balloon_stall.front+200", "dur": 4 }
+      ]
+    },
+    {
+      "id": "laughing",
+      "note": "Bo waits on the lawn, laughing and dancing at slow little Pip. Pip's ears droop.",
+      "location": "lawn",
+      "timeOfDay": "day",
+      "duration": 10,
+      "music": { "mood": "sad", "intensity": 1 },
+      "camera": { "follow": "pip", "zoom": 1.2 },
+      "beats": [
+        { "at": 0, "who": "pip", "do": "run", "to": "lawn.center-120", "dur": 4.2, "face": "determined" },
+        { "at": 1.0, "who": "bo", "do": "laugh", "face": "laugh" },
+        { "at": 2.6, "who": "bo", "do": "dance", "face": "laugh", "sfx": "giggle" },
+        { "at": 4.6, "who": "pip", "do": "sad", "emote": "tear" },
+        { "at": 5.4, "who": "dot", "do": "shake_head", "face": "sad" },
+        { "at": 6.6, "who": "bo", "do": "run", "to": "path.before_bench", "dur": 3, "face": "laugh" },
+        { "at": 7.6, "who": "pip", "do": "look_up", "face": "sad" }
+      ]
+    },
+    {
+      "id": "shortcut",
+      "note": "Bo hurdles the bench and races ahead. Pip spots the coaster cart... idea! He hops in.",
+      "location": "path",
+      "timeOfDay": "day",
+      "duration": 11,
+      "music": { "mood": "determined", "intensity": 2 },
+      "camera": { "follow": "pip", "zoom": 1.0 },
+      "beats": [
+        { "at": 0, "who": "bo", "do": "jump_over", "to": "path.after_bench", "face": "determined" },
+        { "at": 1.0, "who": "bo", "do": "run", "to": "coaster.exit_ground-40", "dur": 7, "face": "determined" },
+        { "at": 0.2, "who": "dot", "do": "run", "to": "plaza.kid", "dur": 9 },
+        { "at": 0.4, "who": "pip", "do": "run", "to": "path.after_bench", "dur": 2.4 },
+        { "at": 3.0, "who": "pip", "do": "look_up", "target": "coaster.cart", "emote": "idea" },
+        { "at": 3.8, "who": "pip", "do": "run", "to": "coaster.station", "dur": 4.4, "face": "determined" },
+        { "at": 8.6, "who": "pip", "do": "ride", "target": "cart.seat2", "face": "happy" },
+        { "at": 9.4, "who": "pip", "do": "bark", "emote": "!" }
+      ]
+    },
+    {
+      "id": "zoom",
+      "note": "WHOOSH! The cart flies over the hills while Bo, puffing, gets passed by a puppy on a roller coaster.",
+      "location": "coaster",
+      "timeOfDay": "day",
+      "duration": 10,
+      "music": { "mood": "thrill", "intensity": 3 },
+      "camera": { "follow": "cart", "zoom": 0.9 },
+      "beats": [
+        { "at": 0.2, "who": "cart", "do": "ride", "dur": 9 },
+        { "at": 0.4, "who": "bo", "do": "crouch", "face": "happy" },
+        { "at": 2.0, "who": "bo", "do": "laugh" },
+        { "at": 3.4, "who": "pip", "do": "laugh", "face": "laugh" },
+        { "at": 4.9, "who": "bo", "do": "surprised", "face": "surprised", "emote": "!" },
+        { "at": 5.0, "sfx": "whoosh" },
+        { "at": 5.6, "who": "bo", "do": "look_up", "face": "surprised" },
+        { "at": 7.0, "who": "bo", "do": "run", "to": "plaza.center-200", "dur": 3, "face": "determined" }
+      ]
+    },
+    {
+      "id": "photo_finish",
+      "note": "Pip leaps out of the cart and sprints. Bo sprints too. Neck and neck to the plaza... a photo finish!",
+      "location": "plaza",
+      "timeOfDay": "day",
+      "duration": 9,
+      "music": { "mood": "chase", "intensity": 3 },
+      "camera": { "follow": "pip", "zoom": 1.0 },
+      "beats": [
+        { "at": 0, "who": "pip", "do": "jump", "to": "coaster.exit_ground+60" },
+        { "at": 0.8, "who": "pip", "do": "run", "to": "plaza.center-20", "dur": 3.8, "face": "determined" },
+        { "at": 0.8, "who": "bo", "do": "run", "to": "plaza.center-60", "dur": 3.8, "face": "determined" },
+        { "at": 4.6, "sfx": "ding" },
+        { "at": 4.6, "fx": "sparkle", "target": "pip" },
+        { "at": 4.8, "who": "dot", "do": "cheer", "face": "laugh" },
+        { "at": 5.0, "fx": "confetti", "dur": 3 },
+        { "at": 5.6, "who": "bo", "do": "crouch", "face": "surprised", "emote": "?" },
+        { "at": 6.4, "who": "pip", "do": "hop", "face": "laugh" }
+      ]
+    },
+    {
+      "id": "good_sport",
+      "note": "A tie! Bo laughs, then cheers for Pip. Dot hugs them both: everybody wins.",
+      "location": "plaza",
+      "timeOfDay": "day",
+      "duration": 12,
+      "music": { "mood": "triumphant", "intensity": 2 },
+      "camera": { "follow": "bo", "zoom": 1.3 },
+      "beats": [
+        { "at": 0, "who": "bo", "do": "idle", "face": "surprised" },
+        { "at": 1.0, "who": "bo", "do": "laugh", "face": "laugh" },
+        { "at": 2.2, "who": "bo", "do": "cheer", "face": "laugh", "emote": "heart" },
+        { "at": 3.0, "who": "pip", "do": "bark", "emote": "heart" },
+        { "at": 4.0, "who": "dot", "do": "walk", "to": "plaza.center+120", "dur": 1.8 },
+        { "at": 6.0, "who": "dot", "do": "hug", "target": "pip", "face": "love" },
+        { "at": 6.4, "fx": "hearts", "target": "pip" },
+        { "at": 7.4, "who": "bo", "do": "hug", "target": "pip", "face": "love" },
+        { "at": 9.0, "who": "dot", "do": "dance", "face": "laugh" },
+        { "at": 9.2, "who": "pip", "do": "hop", "emote": "sparkle" }
+      ]
+    },
+    {
+      "id": "rest",
+      "note": "Sunset on the plaza bench. Two tired racers snooze; Dot keeps the score: one to one.",
+      "location": "plaza",
+      "timeOfDay": "dusk",
+      "duration": 10,
+      "music": { "mood": "lullaby", "intensity": 1 },
+      "camera": { "follow": "bo", "zoom": 1.2, "lift": 80 },
+      "beats": [
+        { "at": 0, "who": "bo", "do": "walk", "to": "plaza.bench", "dur": 2 },
+        { "at": 2.2, "who": "bo", "do": "sit", "to": "plaza.bench" },
+        { "at": 2.8, "who": "pip", "do": "lap", "target": "bo.lap" },
+        { "at": 3.6, "who": "dot", "do": "walk", "to": "plaza.bench+150", "dur": 1.6 },
+        { "at": 4.4, "who": "pip", "do": "sleep", "emote": "zzz" },
+        { "at": 5.2, "who": "bo", "do": "sleep", "emote": "zzz", "sfx": "snore" },
+        { "at": 6.0, "who": "dot", "do": "laugh", "emote": "heart" },
+        { "at": 7.0, "fx": "the_end", "dur": 2.8 }
+      ]
+    }
+  ]
+}

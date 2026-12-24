@@ -1,0 +1,34 @@
+{
+  "id": "L13",
+  "kind": "long",
+  "story": "stories/great-park-race",
+  "title": "Puppy vs Grown-Up RACE! 🏁 Who Wins? Funny Kids Cartoon",
+  "descriptionLead": [
+    "Ready, set, GO! Bo is sure he'll beat little Pip in a race across the park… until Pip finds a roller-coaster shortcut!",
+    "A funny, wordless cartoon about being a good sport."
+  ],
+  "tags": [
+    "race cartoon",
+    "who will win",
+    "puppy race",
+    "funny race",
+    "good sport story",
+    "roller coaster shortcut",
+    "kids competition",
+    "park cartoon",
+    "sportsmanship for kids",
+    "kids animation"
+  ],
+  "playlists": [
+    "funny-fails",
+    "pips-adventures",
+    "theme-park"
+  ],
+  "thumbnail": {
+    "at": 45.3,
+    "camera": {
+      "follow": "cart",
+      "zoom": 0.9
+    }
+  }
+}

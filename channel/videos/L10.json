@@ -1,0 +1,34 @@
+{
+  "id": "L10",
+  "kind": "long",
+  "story": "stories/two-scoops-sunny-bay",
+  "title": "Puppy Wears Ice Cream Hat! 🍦 Funny Beach Cartoon for Kids",
+  "descriptionLead": [
+    "Splat! Dot's ice cream lands on Pip's head, and the silly puppy can't see where he's going!",
+    "A funny, wordless cartoon about sharing."
+  ],
+  "tags": [
+    "ice cream cartoon",
+    "funny puppy",
+    "sharing story",
+    "beach cartoon",
+    "silly dog",
+    "unicorn puppy",
+    "kids comedy",
+    "pier adventure",
+    "share with friends",
+    "toddler cartoon"
+  ],
+  "playlists": [
+    "funny-fails",
+    "pips-adventures",
+    "beach"
+  ],
+  "thumbnail": {
+    "at": 16.4,
+    "camera": {
+      "follow": "pip",
+      "zoom": 1.7
+    }
+  }
+}

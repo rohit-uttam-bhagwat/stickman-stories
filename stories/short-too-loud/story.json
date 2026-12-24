@@ -1,0 +1,39 @@
+{
+  "title": "Too Loud!",
+  "logline": "Short. BOOM! Pip's ears shoot up and he dives into Dot's arms. Hearts. BOOM again. Loop.",
+  "world": "park",
+  "format": "vertical",
+  "fps": 30,
+  "cast": {
+    "dot": { "kind": "kid", "start": "plaza.center", "facing": "right", "face": "happy" },
+    "pip": { "kind": "puppy", "start": "plaza.center+200", "facing": "left", "face": "happy" }
+  },
+  "scenes": [
+    {
+      "id": "boom",
+      "note": "BOOM fills the sky. Pip jumps, races to Dot and leaps into her arms. She hugs him, hearts float up, and he hops back to his spot just before the next boom.",
+      "location": "plaza",
+      "timeOfDay": "night",
+      "duration": 8.4,
+      "music": { "mood": "warm", "intensity": 2 },
+      "camera": { "follow": "dot", "zoom": 1.7 },
+      "beats": [
+        { "at": 0, "fx": "fireworks", "dur": 2.4 },
+        { "at": 0, "sfx": "firework" },
+        { "at": 0, "fx": "shake", "dur": 0.6 },
+        { "at": 0, "who": "pip", "do": "jump", "face": "scared", "emote": "!" },
+        { "at": 0.2, "who": "dot", "do": "surprised" },
+        { "at": 0.8, "who": "pip", "do": "run", "to": "plaza.center+70", "dur": 0.7, "face": "scared" },
+        { "at": 1.2, "who": "dot", "do": "crouch", "face": "love" },
+        { "at": 1.6, "who": "pip", "do": "held", "target": "dot.arms", "face": "scared" },
+        { "at": 2.2, "who": "dot", "do": "hug", "target": "pip", "face": "love" },
+        { "at": 2.6, "fx": "hearts", "target": "pip" },
+        { "at": 3.4, "who": "pip", "face": "happy", "emote": "heart" },
+        { "at": 5.2, "who": "dot", "face": "happy", "emote": "sparkle" },
+        { "at": 6.6, "who": "pip", "do": "jump", "to": "plaza.center+200", "face": "happy" },
+        { "at": 7.3, "who": "dot", "do": "idle", "face": "happy" },
+        { "at": 7.4, "who": "pip", "do": "idle", "face": "happy" }
+      ]
+    }
+  ]
+}

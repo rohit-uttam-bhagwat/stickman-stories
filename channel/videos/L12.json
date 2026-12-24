@@ -1,0 +1,33 @@
+{
+  "id": "L12",
+  "kind": "long",
+  "story": "stories/lighthouse-at-sunset",
+  "title": "Lost Puppy at Sunset 🌅 Emotional Kids Cartoon | Happy Ending",
+  "descriptionLead": [
+    "When Pip gets lost at the beach, Dot has a clever idea to help him find his way home.",
+    "A touching, wordless cartoon about friendship and never giving up."
+  ],
+  "tags": [
+    "lost puppy cartoon",
+    "emotional cartoon",
+    "sunset beach",
+    "friendship story",
+    "kids feelings",
+    "happy ending cartoon",
+    "lighthouse",
+    "kite story",
+    "heartwarming animation",
+    "family cartoon"
+  ],
+  "playlists": [
+    "pips-adventures",
+    "beach"
+  ],
+  "thumbnail": {
+    "at": 59.2,
+    "camera": {
+      "follow": "dot",
+      "zoom": 1.1
+    }
+  }
+}

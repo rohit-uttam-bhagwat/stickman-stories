@@ -1,0 +1,34 @@
+{
+  "title": "Puppy Cheats in Race",
+  "logline": "Short. Bo sprints for the finish, and Pip zooms past him in a roller-coaster cart. Bo flops. Loop.",
+  "world": "park",
+  "format": "vertical",
+  "fps": 30,
+  "cast": {
+    "bo": { "kind": "stickman", "start": "coaster.station-260", "facing": "right", "face": "determined", "outfit": { "hat": "cap", "hatColor": "#e63946" } },
+    "cart": { "kind": "cart", "start": "coaster.cart" },
+    "pip": { "kind": "puppy", "start": "cart.seat2", "facing": "right", "face": "laugh" }
+  },
+  "scenes": [
+    {
+      "id": "race",
+      "note": "Bo sprints along the ground. WHOOSH, Pip flies past on the coaster and reaches the finish first. Bo's jaw drops, and he flops down.",
+      "location": "coaster",
+      "timeOfDay": "day",
+      "duration": 11,
+      "music": { "mood": "chase", "intensity": 3 },
+      "camera": { "follow": "bo", "zoom": 1.0, "lift": 120 },
+      "beats": [
+        { "at": 0, "who": "bo", "do": "run", "to": "coaster.exit_ground-160", "dur": 8, "face": "determined" },
+        { "at": 0, "who": "cart", "do": "ride", "dur": 7 },
+        { "at": 3.9, "sfx": "whoosh" },
+        { "at": 4.0, "who": "bo", "do": "surprised", "face": "surprised", "emote": "!" },
+        { "at": 7.2, "who": "pip", "do": "jump", "to": "coaster.exit_ground+90" },
+        { "at": 7.8, "who": "pip", "do": "hop", "face": "laugh" },
+        { "at": 7.9, "fx": "confetti", "dur": 2 },
+        { "at": 8.6, "who": "bo", "do": "crouch", "face": "sad", "sfx": "wah_wah" },
+        { "at": 9.4, "who": "pip", "do": "bark", "emote": "heart" }
+      ]
+    }
+  ]
+}

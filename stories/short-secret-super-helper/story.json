@@ -1,0 +1,40 @@
+{
+  "title": "Secret Super Helper",
+  "logline": "Short. Super Dot wishes with her eyes shut. A cape whooshes past, and the stuck kite lands in her hands. Bo whistles innocently.",
+  "world": "beach",
+  "format": "vertical",
+  "fps": 30,
+  "cast": {
+    "dot": { "kind": "kid", "start": "dunes.bench+60", "facing": "right", "face": "sleep", "outfit": { "hat": "none", "cape": "#3fa7d6", "mask": "#ffd166", "emblem": "star" } },
+    "bo": { "kind": "stickman", "start": "dunes.bench-420", "facing": "right", "face": "determined", "outfit": { "hat": "none", "cape": "#6a994e" } },
+    "pip": { "kind": "puppy", "start": "dunes.bench+190", "facing": "left", "face": "happy" },
+    "kite": { "kind": "kite", "start": "sky.low_dunes", "color": "#ffbe0b" }
+  },
+  "scenes": [
+    {
+      "id": "wish",
+      "note": "Dot wishes, eyes shut. Bo swoops up in his cape, grabs the kite and slips it into her hands. She opens her eyes: it's there! Bo is whistling, looking the other way.",
+      "location": "dunes",
+      "timeOfDay": "day",
+      "duration": 9.4,
+      "music": { "mood": "thrill", "intensity": 2 },
+      "camera": { "follow": "dot", "zoom": 1.25, "lift": 160 },
+      "beats": [
+        { "at": 0, "who": "dot", "do": "sleep", "face": "sleep", "emote": "sparkle" },
+        { "at": 0, "who": "kite", "do": "hover" },
+        { "at": 0.5, "who": "bo", "do": "fly", "to": "sky.low_dunes-40", "dur": 1.3, "sfx": "whoosh" },
+        { "at": 0.8, "who": "pip", "do": "look_up", "emote": "!" },
+        { "at": 1.9, "who": "kite", "do": "attach", "target": "bo.handB", "sfx": "ding" },
+        { "at": 2.2, "who": "bo", "do": "fly", "to": "dunes.bench-60", "dur": 1.0, "sfx": "whoosh" },
+        { "at": 3.4, "who": "bo", "do": "give", "item": "kite", "target": "dot" },
+        { "at": 4.4, "who": "bo", "do": "walk", "to": "dunes.bench-300", "dur": 1.2 },
+        { "at": 4.8, "who": "dot", "do": "idle", "face": "surprised", "emote": "!" },
+        { "at": 5.6, "who": "dot", "do": "cheer", "face": "laugh" },
+        { "at": 5.8, "fx": "sparkle", "target": "dot" },
+        { "at": 6.0, "who": "bo", "do": "idle", "face": "happy", "emote": "note" },
+        { "at": 7.0, "who": "dot", "do": "look_around", "face": "happy", "emote": "?" },
+        { "at": 7.8, "who": "pip", "do": "laugh" }
+      ]
+    }
+  ]
+}

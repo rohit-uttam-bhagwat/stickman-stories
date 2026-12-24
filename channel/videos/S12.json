@@ -1,0 +1,30 @@
+{
+  "id": "S12",
+  "kind": "short",
+  "story": "stories/short-follow-the-kite",
+  "title": "Follow the Kite 🌅",
+  "descriptionLead": [
+    "A little lost puppy, a red kite in the sunset, and a big hug.",
+    "Watch the full story on the channel."
+  ],
+  "tags": [
+    "lost puppy short",
+    "sunset cartoon",
+    "kite short",
+    "heartwarming short"
+  ],
+  "hashtags": [
+    "#shorts",
+    "#kidscartoon",
+    "#puppy",
+    "#sunset"
+  ],
+  "relatedVideo": "L12",
+  "playlists": [
+    "shorts",
+    "pips-adventures"
+  ],
+  "thumbnail": {
+    "at": 0.3
+  }
+}

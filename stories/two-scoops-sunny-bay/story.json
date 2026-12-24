@@ -1,0 +1,166 @@
+{
+  "title": "Two Scoops at Sunny Bay",
+  "logline": "Pip ends up wearing Dot's ice cream, then runs down the pier blind.",
+  "world": "beach",
+  "fps": 30,
+  "cast": {
+    "bo": { "kind": "stickman", "start": "boardwalk.center-200", "facing": "right", "face": "happy", "outfit": { "hat": "sunhat", "hatColor": "#f4a261" } },
+    "dot": { "kind": "kid", "start": "boardwalk.center-60", "facing": "right", "face": "happy" },
+    "pip": { "kind": "puppy", "start": "boardwalk.center+80", "facing": "right", "face": "happy" },
+    "cone1": { "kind": "icecream", "start": "snack_shack.counter" },
+    "cone2": { "kind": "icecream", "start": "snack_shack.counter" },
+    "cone3": { "kind": "icecream", "start": "snack_shack.counter" }
+  },
+  "scenes": [
+    {
+      "id": "shack",
+      "note": "A hot sunny day. Bo buys Dot a big ice cream at the snack shack. Pip can't take his eyes off it.",
+      "location": "snack_shack",
+      "timeOfDay": "day",
+      "duration": 11,
+      "music": { "mood": "happy", "intensity": 2 },
+      "camera": { "follow": "dot", "zoom": 1.15 },
+      "beats": [
+        { "at": 0, "fx": "title", "dur": 3.6 },
+        { "at": 0, "who": "bo", "do": "walk", "to": "snack_shack.front", "dur": 5 },
+        { "at": 0.2, "who": "dot", "do": "hop_walk", "to": "snack_shack.front+140", "dur": 4.8 },
+        { "at": 0.4, "who": "pip", "do": "hop_walk", "to": "snack_shack.front+260", "dur": 4.6 },
+        { "at": 5.4, "who": "bo", "do": "buy", "item": "cone1", "target": "snack_shack.counter" },
+        { "at": 6.6, "who": "bo", "do": "give", "item": "cone1", "target": "dot" },
+        { "at": 7.6, "who": "dot", "do": "cheer", "face": "laugh", "emote": "heart" },
+        { "at": 8.6, "who": "pip", "do": "look_up", "face": "love", "emote": "heart" },
+        { "at": 9.6, "who": "pip", "do": "hop" }
+      ]
+    },
+    {
+      "id": "splat",
+      "note": "Pip bounces up for a sniff, bumps Dot, and SPLAT: the cone lands horn-up on his head. A unicorn puppy!",
+      "location": "sand",
+      "timeOfDay": "day",
+      "duration": 10,
+      "music": { "mood": "playful", "intensity": 3 },
+      "camera": { "follow": "pip", "zoom": 1.45 },
+      "beats": [
+        { "at": 0, "who": "dot", "do": "hop_walk", "to": "sand.center", "dur": 3.6 },
+        { "at": 0.2, "who": "pip", "do": "hop_walk", "to": "sand.center+110", "dur": 3.4 },
+        { "at": 0.4, "who": "bo", "do": "walk", "to": "sand.center-220", "dur": 3.6 },
+        { "at": 4.0, "who": "pip", "do": "jump", "face": "love" },
+        { "at": 4.3, "who": "pip", "do": "bump", "target": "dot" },
+        { "at": 4.6, "who": "cone1", "do": "splat", "target": "pip.head", "sfx": "splat" },
+        { "at": 4.8, "who": "dot", "do": "surprised", "emote": "!" },
+        { "at": 5.3, "who": "pip", "do": "idle", "face": "surprised", "emote": "?" },
+        { "at": 5.8, "fx": "sparkle", "target": "pip" },
+        { "at": 6.4, "who": "bo", "do": "laugh", "face": "laugh" },
+        { "at": 7.2, "who": "dot", "do": "idle", "face": "sad", "emote": "tear" },
+        { "at": 8.0, "sfx": "wah_wah" }
+      ]
+    },
+    {
+      "id": "blind",
+      "note": "Pip can't see a thing. He zig-zags across the sand, bonking into things, then charges off toward the pier.",
+      "location": "sand",
+      "timeOfDay": "day",
+      "duration": 10,
+      "music": { "mood": "playful", "intensity": 2 },
+      "camera": { "follow": "pip", "zoom": 1.1 },
+      "beats": [
+        { "at": 0, "who": "pip", "do": "run", "to": "sand.center+380", "dur": 1.4, "face": "surprised" },
+        { "at": 1.5, "who": "pip", "do": "run", "to": "sand.center-60", "dur": 1.4, "face": "surprised" },
+        { "at": 3.0, "who": "pip", "do": "bump", "target": "bo", "sfx": "boing" },
+        { "at": 3.2, "who": "bo", "do": "surprised", "emote": "!" },
+        { "at": 3.8, "who": "pip", "do": "run", "to": "sand.castle", "dur": 1.4, "face": "surprised" },
+        { "at": 4.2, "who": "dot", "do": "cry", "face": "sad" },
+        { "at": 5.4, "who": "pip", "do": "jump", "face": "surprised", "sfx": "thud" },
+        { "at": 6.2, "who": "pip", "do": "run", "to": "dunes.bench", "dur": 3, "face": "scared" },
+        { "at": 6.6, "who": "bo", "do": "point", "target": "pip", "face": "surprised", "emote": "!" },
+        { "at": 7.2, "who": "dot", "do": "idle", "face": "scared", "emote": "!" }
+      ]
+    },
+    {
+      "id": "pier_dash",
+      "note": "Down the pier he goes, blind and fast, straight for the end! Bo sprints, dives and catches Pip just in time.",
+      "location": "pier",
+      "timeOfDay": "day",
+      "duration": 12,
+      "music": { "mood": "chase", "intensity": 3 },
+      "camera": { "follow": "pip", "zoom": 0.95 },
+      "beats": [
+        { "at": 0, "who": "pip", "do": "run", "to": "pier.end-30", "dur": 7.4, "face": "scared" },
+        { "at": 0.3, "who": "bo", "do": "run", "to": "pier.end-160", "dur": 6.6, "face": "determined" },
+        { "at": 0.6, "who": "dot", "do": "run", "to": "pier.bench", "dur": 7.6, "face": "scared" },
+        { "at": 4.4, "fx": "shake", "dur": 1.6 },
+        { "at": 5.0, "who": "dot", "do": "point", "target": "pip", "face": "scared", "emote": "!" },
+        { "at": 7.0, "who": "bo", "do": "catch", "face": "determined" },
+        { "at": 7.5, "who": "pip", "do": "held", "target": "bo.arms", "face": "surprised", "emote": "!" },
+        { "at": 7.7, "sfx": "ding" },
+        { "at": 8.2, "fx": "sparkle", "target": "bo" },
+        { "at": 9.2, "who": "bo", "face": "happy" },
+        { "at": 9.6, "who": "pip", "face": "laugh" }
+      ]
+    },
+    {
+      "id": "relief",
+      "note": "Phew! Bo lifts off the cone hat. Dot runs up and they all hug, laughing at the sticky puppy.",
+      "location": "pier",
+      "timeOfDay": "day",
+      "duration": 10,
+      "music": { "mood": "warm", "intensity": 2 },
+      "camera": { "follow": "bo", "zoom": 1.35 },
+      "beats": [
+        { "at": 0, "who": "cone1", "do": "hide" },
+        { "at": 0.2, "sfx": "pop" },
+        { "at": 0.6, "who": "pip", "face": "happy", "emote": "heart" },
+        { "at": 1.0, "who": "dot", "do": "run", "to": "pier.end-300", "dur": 2.4, "face": "happy" },
+        { "at": 3.6, "who": "pip", "do": "jump", "to": "pier.end-240" },
+        { "at": 4.4, "who": "dot", "do": "hug", "target": "pip", "face": "love" },
+        { "at": 4.6, "fx": "hearts", "target": "pip" },
+        { "at": 5.6, "who": "bo", "do": "laugh", "face": "laugh" },
+        { "at": 6.4, "who": "pip", "do": "laugh" },
+        { "at": 7.6, "who": "dot", "do": "idle", "face": "sad", "emote": "?" },
+        { "at": 8.4, "who": "bo", "do": "idle", "face": "happy", "emote": "idea" }
+      ]
+    },
+    {
+      "id": "two_scoops",
+      "note": "Back at the shack, Bo buys two new scoops. Dot kneels down and shares hers with Pip.",
+      "location": "snack_shack",
+      "timeOfDay": "day",
+      "duration": 14,
+      "music": { "mood": "happy", "intensity": 2 },
+      "camera": { "follow": "dot", "zoom": 1.25 },
+      "beats": [
+        { "at": 0, "who": "bo", "do": "walk", "to": "snack_shack.front", "dur": 4.4 },
+        { "at": 0.2, "who": "dot", "do": "hop_walk", "to": "snack_shack.front+140", "dur": 4.4 },
+        { "at": 0.4, "who": "pip", "do": "hop_walk", "to": "snack_shack.front+250", "dur": 4.2 },
+        { "at": 5.0, "who": "bo", "do": "buy", "item": "cone2", "target": "snack_shack.counter" },
+        { "at": 6.2, "who": "bo", "do": "give", "item": "cone2", "target": "dot" },
+        { "at": 7.2, "who": "bo", "do": "buy", "item": "cone3", "target": "snack_shack.counter" },
+        { "at": 7.4, "who": "dot", "do": "cheer", "face": "laugh" },
+        { "at": 8.6, "who": "dot", "do": "crouch", "face": "love" },
+        { "at": 9.2, "who": "pip", "do": "hop", "face": "love", "emote": "heart" },
+        { "at": 10.0, "who": "dot", "do": "give", "item": "cone2", "target": "pip" },
+        { "at": 11.0, "fx": "hearts", "target": "dot" },
+        { "at": 11.6, "who": "bo", "do": "laugh", "emote": "heart" }
+      ]
+    },
+    {
+      "id": "sunset",
+      "note": "Sunset on the dune bench. A shared cone, two sticky smiles, and Bo with his own.",
+      "location": "dunes",
+      "timeOfDay": "dusk",
+      "duration": 11,
+      "music": { "mood": "lullaby", "intensity": 1 },
+      "camera": { "follow": "dot", "zoom": 1.2, "lift": 80 },
+      "beats": [
+        { "at": 0, "who": "dot", "do": "walk", "to": "dunes.bench", "dur": 3.6 },
+        { "at": 0.2, "who": "pip", "do": "hop_walk", "to": "dunes.bench+110", "dur": 3.4 },
+        { "at": 0.4, "who": "bo", "do": "walk", "to": "dunes.bench-160", "dur": 3.6 },
+        { "at": 4.0, "who": "dot", "do": "sit", "to": "dunes.bench" },
+        { "at": 4.6, "who": "pip", "do": "sit", "face": "happy", "emote": "heart" },
+        { "at": 5.4, "who": "bo", "do": "idle", "face": "happy", "emote": "note" },
+        { "at": 6.4, "who": "dot", "face": "love" },
+        { "at": 7.8, "fx": "the_end", "dur": 3 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "S06",
+  "kind": "short",
+  "story": "stories/short-too-loud",
+  "title": "Too Loud! 🎆",
+  "descriptionLead": [
+    "BOOM! Pip dives straight into Dot's arms.",
+    "Watch Pip's full fireworks night on the channel."
+  ],
+  "tags": [
+    "fireworks short",
+    "scared puppy",
+    "comfort cartoon",
+    "new year short"
+  ],
+  "hashtags": [
+    "#shorts",
+    "#kidscartoon",
+    "#fireworks",
+    "#newyear"
+  ],
+  "relatedVideo": "L06",
+  "playlists": [
+    "shorts",
+    "pips-adventures"
+  ],
+  "thumbnail": {
+    "at": 0.3
+  }
+}
